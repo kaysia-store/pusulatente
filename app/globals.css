@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #142033;
+  --color-ink-soft: #3d4b5e;
+  --color-sand: #f3eee6;
+  --color-paper: #faf7f2;
+  --color-brass: #8a5a32;
+  --color-brass-soft: #d7b899;
+  --color-line: #e4d9cc;
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit), sans-serif;
+  --font-serif: var(--font-fraunces), "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: #e7d3b8;
+    color: #142033;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--color-ink);
+    color: var(--color-sand);
+    padding: 0.75rem 1.1rem;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    min-height: 2.75rem;
+  }
+
+  .btn:hover {
+    background: #24364d;
+  }
+
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border: 1px solid currentColor;
+    padding: 0.75rem 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: white;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+
+  .field:focus {
+    border-color: var(--color-brass);
+    outline: none;
+  }
+
+  .label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-soft);
+  }
+}
+
+.logo-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: logo-scroll 36s linear infinite;
+}
+
+.logo-track li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 2.25rem;
+}
+
+.logo-mark {
+  height: 2.75rem;
+  width: auto;
+  max-width: 9rem;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.logo-mark:hover {
+  filter: none;
+  opacity: 1;
+}
+
+.logo-marquee:hover .logo-track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .logo-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+    row-gap: 1.5rem;
+  }
+
+  .logo-track li[data-clone="true"] {
+    display: none;
+  }
+}

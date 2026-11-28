@@ -1,0 +1,106 @@
+import type { SiteSettings } from "@/lib/types";
+
+export const fallbackSettings: SiteSettings = {
+  company_name: "Pusula Tente",
+  tagline: "Ölçüye göre tente ve gölgelendirme",
+  phone: "",
+  whatsapp: "",
+  email: "",
+  address: "",
+  city: "",
+  hours: "",
+  about: "",
+  logo_url: "",
+  hero_title: "Mekânınıza göre tente",
+  hero_text:
+    "Keşif, imalat ve montaj. Hangi sistemi kuracağımıza yerinde birlikte karar veririz.",
+  hero_image_url: "",
+  seo_title: "Pusula Tente | Ölçüye göre tente sistemleri",
+  seo_description:
+    "Pusula Tente; ölçüye göre tente sistemleri için keşif, imalat ve montaj yapar.",
+  instagram: "",
+  facebook: "",
+  maps_url: "",
+};
+
+export const navLinks = [
+  { href: "/hizmetler", label: "Hizmetler" },
+  { href: "/isler", label: "İşler" },
+  { href: "/hakkimizda", label: "Hakkımızda" },
+  { href: "/iletisim", label: "İletişim" },
+];
+
+export const steps = [
+  {
+    n: "01",
+    title: "Keşif",
+    text: "Yeri görüp neye ihtiyaç olduğunu konuşuruz.",
+  },
+  {
+    n: "02",
+    title: "Ölçü",
+    text: "Sistemi mekâna göre seçer, ölçüyü yerinde alırız.",
+  },
+  {
+    n: "03",
+    title: "İmalat",
+    text: "Tente, seçilen ölçü ve kumaşa göre hazırlanır.",
+  },
+  {
+    n: "04",
+    title: "Montaj",
+    text: "Kararlaştırılan günde kurar, kullanımı yerinde gösteririz.",
+  },
+];
+
+export function siteUrl() {
+  const value = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  return value.replace(/\/$/, "");
+}
+
+export function displaySettings(settings: SiteSettings): SiteSettings {
+  return {
+    ...settings,
+    company_name: settings.company_name || fallbackSettings.company_name,
+    tagline: settings.tagline || fallbackSettings.tagline,
+    hero_title: settings.hero_title || fallbackSettings.hero_title,
+    hero_text: settings.hero_text || fallbackSettings.hero_text,
+    seo_title: settings.seo_title || fallbackSettings.seo_title,
+    seo_description: settings.seo_description || fallbackSettings.seo_description,
+  };
+}
+
+export function phoneDigits(value: string) {
+  let digits = value.replace(/\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("0")) digits = `90${digits.slice(1)}`;
+  if (digits.length === 10) digits = `90${digits}`;
+  return digits;
+}
+
+export function telHref(phone: string) {
+  const digits = phoneDigits(phone);
+  return digits ? `tel:+${digits}` : "";
+}
+
+export function whatsappHref(phone: string, topic?: string) {
+  const digits = phoneDigits(phone);
+  if (!digits) return "";
+  const subject = topic ? ` ${topic} için` : "";
+  const text = encodeURIComponent(
+    `Merhaba, Pusula Tente sitesinden yazıyorum.${subject} keşif bilgisi almak istiyorum.`,
+  );
+  return `https://wa.me/${digits}?text=${text}`;
+}
+
+export function cleanUrl(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol === "https:" || url.protocol === "http:") return url.toString();
+  } catch {
+    return "";
+  }
+  return "";
+}
