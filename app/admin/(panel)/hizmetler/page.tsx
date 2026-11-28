@@ -16,7 +16,8 @@ export default async function HizmetlerAdminPage() {
       </div>
       <p className="mt-3 max-w-xl text-sm leading-6 text-ink-soft">
         Her kayıt sitede /hizmetler/adres şeklinde ayrı bir sayfa açar. Taslaklar ziyaretçiye
-        görünmez.
+        görünmez. Veritabanı boşken sitede hazır metinler durur; onları buradan değiştirmek için
+        supabase/migrations/002_seed.sql dosyasını çalıştırın.
       </p>
       {error && <p className="mt-4 text-sm text-red-800">{error}</p>}
       <ul className="mt-6 divide-y divide-line border border-line bg-paper">

@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { seedProjects, seedReferences, seedServices } from "@/lib/seed";
 import { displaySettings, fallbackSettings } from "@/lib/site";
 import type {
   GalleryImage,
@@ -107,6 +108,18 @@ async function db() {
   return createClient();
 }
 
+function publicServices() {
+  return seedServices
+    .filter((item) => item.published)
+    .sort((a, b) => a.sort_order - b.sort_order || a.title.localeCompare(b.title, "tr"));
+}
+
+function publicProjects() {
+  return seedProjects
+    .filter((item) => item.published)
+    .sort((a, b) => a.sort_order - b.sort_order || a.title.localeCompare(b.title, "tr"));
+}
+
 export async function getSettings() {
   const supabase = await db();
   if (!supabase) return fallbackSettings;
@@ -132,26 +145,22 @@ export async function probeDatabase() {
 
 export async function listServices(publishedOnly: boolean) {
   const supabase = await db();
-  if (!supabase) return { items: [] as Service[], error: null as string | null };
+  if (!supabase) {
+    return { items: publishedOnly ? publicServices() : [], error: null as string | null };
+  }
   let query = supabase.from("services").select("*").order("sort_order").order("title");
   if (publishedOnly) query = query.eq("published", true);
   const { data, error } = await query;
-  return {
-    items: ((data ?? []) as Record<string, unknown>[]).map(asService),
-    error: error?.message ?? null,
-  };
+  const items = ((data ?? []) as Record<string, unknown>[]).map(asService);
+  if (publishedOnly && (error || items.length === 0)) {
+    return { items: publicServices(), error: null };
+  }
+  return { items, error: error?.message ?? null };
 }
 
 export async function getServiceBySlug(slug: string) {
-  const supabase = await db();
-  if (!supabase) return null;
-  const { data } = await supabase
-    .from("services")
-    .select("*")
-    .eq("slug", slug)
-    .eq("published", true)
-    .maybeSingle();
-  return data ? asService(data as Record<string, unknown>) : null;
+  const { items } = await listServices(true);
+  return items.find((item) => item.slug === slug) ?? null;
 }
 
 export async function getServiceById(id: string) {
@@ -174,14 +183,17 @@ export async function listServiceImages(serviceId: string) {
 
 export async function listProjects(publishedOnly: boolean) {
   const supabase = await db();
-  if (!supabase) return { items: [] as Project[], error: null as string | null };
+  if (!supabase) {
+    return { items: publishedOnly ? publicProjects() : [], error: null as string | null };
+  }
   let query = supabase.from("projects").select("*").order("sort_order").order("title");
   if (publishedOnly) query = query.eq("published", true);
   const { data, error } = await query;
-  return {
-    items: ((data ?? []) as Record<string, unknown>[]).map(asProject),
-    error: error?.message ?? null,
-  };
+  const items = ((data ?? []) as Record<string, unknown>[]).map(asProject);
+  if (publishedOnly && (error || items.length === 0)) {
+    return { items: publicProjects(), error: null };
+  }
+  return { items, error: error?.message ?? null };
 }
 
 export async function listFeaturedProjects() {
@@ -191,15 +203,8 @@ export async function listFeaturedProjects() {
 }
 
 export async function getProjectBySlug(slug: string) {
-  const supabase = await db();
-  if (!supabase) return null;
-  const { data } = await supabase
-    .from("projects")
-    .select("*")
-    .eq("slug", slug)
-    .eq("published", true)
-    .maybeSingle();
-  return data ? asProject(data as Record<string, unknown>) : null;
+  const { items } = await listProjects(true);
+  return items.find((item) => item.slug === slug) ?? null;
 }
 
 export async function getProjectById(id: string) {
@@ -220,16 +225,25 @@ export async function listProjectImages(projectId: string) {
   return ((data ?? []) as Record<string, unknown>[]).map(asImage);
 }
 
+function publicReferences() {
+  return seedReferences
+    .filter((item) => item.published)
+    .sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name, "tr"));
+}
+
 export async function listReferences(publishedOnly: boolean) {
   const supabase = await db();
-  if (!supabase) return { items: [] as ReferenceItem[], error: null as string | null };
+  if (!supabase) {
+    return { items: publishedOnly ? publicReferences() : [], error: null as string | null };
+  }
   let query = supabase.from("client_references").select("*").order("sort_order").order("name");
   if (publishedOnly) query = query.eq("published", true);
   const { data, error } = await query;
-  return {
-    items: ((data ?? []) as Record<string, unknown>[]).map(asReference),
-    error: error?.message ?? null,
-  };
+  const items = ((data ?? []) as Record<string, unknown>[]).map(asReference);
+  if (publishedOnly && (error || items.length === 0)) {
+    return { items: publicReferences(), error: null };
+  }
+  return { items, error: error?.message ?? null };
 }
 
 export async function getReferenceById(id: string) {

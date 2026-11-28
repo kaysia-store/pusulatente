@@ -15,7 +15,8 @@ export default async function ReferanslarAdminPage() {
         </Link>
       </div>
       <p className="mt-3 max-w-xl text-sm leading-6 text-ink-soft">
-        Yayınlanan logolar ana sayfanın altındaki şeritte kayar. Ayrı bir referans sayfası yoktur.
+        Yayınlanan logolar ana sayfanın altındaki şeritte kayar. İsimler şimdilik yazı işaretidir.
+        Elinizdeki logo dosyasını kayda yüklerseniz şeritte o görünür. Not ziyaretçiye çıkmaz.
       </p>
       {error && <p className="mt-4 text-sm text-red-800">{error}</p>}
       <ul className="mt-6 divide-y divide-line border border-line bg-paper">

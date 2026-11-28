@@ -14,6 +14,10 @@ export default async function IslerAdminPage() {
           Yeni iş
         </Link>
       </div>
+      <p className="mt-3 max-w-xl text-sm leading-6 text-ink-soft">
+        Öne çıkan iş ana sayfada üstte durur. Veritabanı boşken COP31 metni sitede hazır görünür;
+        panelden değiştirmek için supabase/migrations/002_seed.sql dosyasını çalıştırın.
+      </p>
       {error && <p className="mt-4 text-sm text-red-800">{error}</p>}
       <ul className="mt-6 divide-y divide-line border border-line bg-paper">
         {items.map((item) => (

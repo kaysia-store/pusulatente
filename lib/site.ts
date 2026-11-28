@@ -26,6 +26,7 @@ export const fallbackSettings: SiteSettings = {
 export const navLinks = [
   { href: "/hizmetler", label: "Hizmetler" },
   { href: "/isler", label: "İşler" },
+  { href: "/galeri", label: "Galeri" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/iletisim", label: "İletişim" },
 ];

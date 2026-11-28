@@ -7,6 +7,7 @@ import { RichText } from "@/components/rich-text";
 import { getServiceBySlug, getSettings, listServiceImages } from "@/lib/data";
 import { pageMeta } from "@/lib/metadata";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
+import { relatedSlugs } from "@/lib/seed";
 import { whatsappHref } from "@/lib/site";
 
 export async function generateMetadata({
@@ -35,6 +36,9 @@ export default async function HizmetPage({ params }: { params: Promise<{ slug: s
   const [service, settings] = await Promise.all([getServiceBySlug(slug), getSettings()]);
   if (!service) notFound();
   const images = await listServiceImages(service.id);
+  const related = (
+    await Promise.all((relatedSlugs[service.slug] ?? []).map((item) => getServiceBySlug(item)))
+  ).filter((item) => item !== null);
   const whatsapp = whatsappHref(settings.whatsapp, service.title);
 
   return (
@@ -83,6 +87,20 @@ export default async function HizmetPage({ params }: { params: Promise<{ slug: s
             </li>
           ))}
         </ul>
+      )}
+      {related.length > 0 && (
+        <aside className="mt-12 border-t border-line pt-8">
+          <h2 className="font-serif text-2xl">İlgili hizmetler</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/hizmetler/${item.slug}`} className="block border border-line px-4 py-4">
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
       )}
       {whatsapp && (
         <a

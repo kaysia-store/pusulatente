@@ -7,7 +7,7 @@ import { ProjectCard } from "@/components/project-card";
 import { ServiceCard } from "@/components/service-card";
 import {
   getSettings,
-  listFeaturedProjects,
+  listProjects,
   listReferences,
   listServices,
   listSlides,
@@ -18,7 +18,9 @@ import { steps, whatsappHref } from "@/lib/site";
 export default async function HomePage() {
   const settings = await getSettings();
   const { items: services } = await listServices(true);
-  const projects = await listFeaturedProjects();
+  const { items: allProjects } = await listProjects(true);
+  const featured = allProjects.find((item) => item.featured) ?? null;
+  const projects = allProjects.filter((item) => item.id !== featured?.id).slice(0, 3);
   const { items: references } = await listReferences(true);
   const { items: slides } = await listSlides(true);
   const whatsapp = whatsappHref(settings.whatsapp);
@@ -74,6 +76,34 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {featured && (
+        <section className="border-b border-line bg-sand">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-20">
+            <div>
+              <p className="text-xs tracking-[0.22em] text-brass uppercase">Öne çıkan iş</p>
+              <h2 className="mt-3 font-serif text-4xl leading-tight md:text-6xl">{featured.title}</h2>
+              <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">{featured.excerpt}</p>
+              <Link href={`/isler/${featured.slug}`} className="btn mt-8">
+                İşi incele
+              </Link>
+            </div>
+            {featured.cover_url ? (
+              <div className="relative aspect-[16/9] bg-paper">
+                <MediaImage
+                  src={featured.cover_url}
+                  alt={featured.title}
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                />
+              </div>
+            ) : (
+              <p className="text-sm leading-7 text-ink-soft">
+                {featured.location} · {featured.year}. Uygulama fotoğrafları eklenecek.
+              </p>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <h2 className="font-serif text-4xl">Nasıl ilerler</h2>
