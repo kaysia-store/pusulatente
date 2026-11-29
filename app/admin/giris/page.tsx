@@ -1,6 +1,6 @@
+import { redirect } from "next/navigation";
 import { signOut } from "@/app/admin/actions";
 import { LoginForm } from "@/components/admin/login-form";
-import { SetupGuide } from "@/components/admin/setup-guide";
 import { isAllowedEmail } from "@/lib/admin-email";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -10,13 +10,7 @@ export default async function GirisPage({
 }: {
   searchParams: Promise<{ hata?: string }>;
 }) {
-  if (!isSupabaseConfigured()) {
-    return (
-      <main className="mx-auto max-w-2xl px-5 py-16">
-        <SetupGuide />
-      </main>
-    );
-  }
+  if (!isSupabaseConfigured()) redirect("/admin");
 
   const { hata } = await searchParams;
   const supabase = await createClient();

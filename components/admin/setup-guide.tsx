@@ -4,13 +4,14 @@ export function SetupGuide() {
       <p className="text-xs tracking-[0.22em] text-brass uppercase">Pusula Tente</p>
       <h1 className="font-serif text-4xl">Supabase bağlantısı</h1>
       <p className="max-w-xl leading-7 text-ink-soft">
-        Site şu an boş içerikle açılır. Yönetim paneli, hizmet sayfaları ve görseller Supabase
-        bağlandıktan sonra çalışır.
+        Site yerelde hazır içerikle açılır. Kayıt, giriş ve görsel yükleme Supabase bağlandıktan
+        sonra çalışır.
       </p>
       <ol className="grid list-decimal gap-3 pl-5 leading-7 text-ink-soft">
         <li>supabase.com üzerinde yeni bir proje açın.</li>
         <li>
-          SQL Editor&apos;de <code>supabase/migrations/001_init.sql</code> dosyasını çalıştırın.
+          SQL Editor&apos;de sırayla <code>001_init.sql</code>, <code>002_seed.sql</code> ve{" "}
+          <code>003_contact.sql</code> dosyalarını çalıştırın.
         </li>
         <li>Project Settings → API içinden proje adresini ve anon anahtarını alın.</li>
         <li>

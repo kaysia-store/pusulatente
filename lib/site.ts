@@ -3,11 +3,11 @@ import type { SiteSettings } from "@/lib/types";
 export const fallbackSettings: SiteSettings = {
   company_name: "Pusula Tente",
   tagline: "Ölçüye göre tente ve gölgelendirme",
-  phone: "",
-  whatsapp: "",
+  phone: "0537 477 89 33",
+  whatsapp: "0537 477 89 33",
   email: "",
-  address: "",
-  city: "",
+  address: "Kızılarık, Köroğlu Blv. Çil Apt No.53/A",
+  city: "07100 Muratpaşa/Antalya",
   hours: "",
   about: "",
   logo_url: "",
@@ -20,7 +20,7 @@ export const fallbackSettings: SiteSettings = {
     "Pusula Tente; ölçüye göre tente sistemleri için keşif, imalat ve montaj yapar.",
   instagram: "",
   facebook: "",
-  maps_url: "",
+  maps_url: "https://maps.google.com/?cid=2794640564828016704",
 };
 
 export const navLinks = [
@@ -87,11 +87,8 @@ export function telHref(phone: string) {
 export function whatsappHref(phone: string, topic?: string) {
   const digits = phoneDigits(phone);
   if (!digits) return "";
-  const subject = topic ? ` ${topic} için` : "";
-  const text = encodeURIComponent(
-    `Merhaba, Pusula Tente sitesinden yazıyorum.${subject} keşif bilgisi almak istiyorum.`,
-  );
-  return `https://wa.me/${digits}?text=${text}`;
+  const text = topic ? `Merhaba Pusula Tente, ${topic} için yazıyorum.` : "Merhaba Pusula Tente";
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 
 export function cleanUrl(value: string) {

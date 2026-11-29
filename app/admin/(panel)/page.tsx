@@ -26,7 +26,7 @@ export default async function AdminHomePage() {
         Firma bilgisi, hizmet sayfaları, işler ve referanslar buradan yönetilir. Yeni bir tente
         tipi, yeni bir hizmet sayfası açar.
       </p>
-      {dbError && (
+      {dbError && dbError !== "Supabase ortam değişkenleri yok." && (
         <p className="mt-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           Veritabanı: {dbError}. SQL dosyasını Supabase SQL Editor&apos;de çalıştırın.
         </p>

@@ -13,9 +13,11 @@ const links = [
 export function AdminShell({
   email,
   children,
+  preview = false,
 }: {
   email: string;
   children: React.ReactNode;
+  preview?: boolean;
 }) {
   return (
     <div className="min-h-screen bg-sand">
@@ -28,9 +30,11 @@ export function AdminShell({
             <a href="/" target="_blank" rel="noreferrer">
               Siteyi aç
             </a>
-            <form action={signOut}>
-              <button type="submit">Çıkış</button>
-            </form>
+            {!preview && (
+              <form action={signOut}>
+                <button type="submit">Çıkış</button>
+              </form>
+            )}
           </div>
         </div>
         <nav className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-5 pb-3" aria-label="Yönetim">
@@ -46,7 +50,14 @@ export function AdminShell({
         </nav>
       </div>
       <div className="mx-auto max-w-5xl px-5 py-8">
-        <p className="mb-6 truncate text-sm text-ink-soft">{email}</p>
+        {preview ? (
+          <p className="mb-6 max-w-xl text-sm leading-6 text-ink-soft">
+            Giriş kapalı. Ekranlar sitedeki hazır kayıtlarla açılır. Kaydet ve sil, Supabase
+            bağlanınca yazılır.
+          </p>
+        ) : (
+          <p className="mb-6 truncate text-sm text-ink-soft">{email}</p>
+        )}
         {children}
       </div>
     </div>

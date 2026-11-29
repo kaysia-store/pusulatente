@@ -28,8 +28,15 @@ create table if not exists public.site_settings (
   constraint site_settings_singleton check (id = 1)
 );
 
-insert into public.site_settings (id)
-values (1)
+insert into public.site_settings (id, phone, whatsapp, address, city, maps_url)
+values (
+  1,
+  '0537 477 89 33',
+  '0537 477 89 33',
+  'Kızılarık, Köroğlu Blv. Çil Apt No.53/A',
+  '07100 Muratpaşa/Antalya',
+  'https://maps.google.com/?cid=2794640564828016704'
+)
 on conflict (id) do nothing;
 
 create table if not exists public.services (

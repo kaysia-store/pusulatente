@@ -28,6 +28,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         email={settings.email}
         instagram={settings.instagram}
         facebook={settings.facebook}
+        mapsUrl={settings.maps_url}
       />
       {whatsapp && <WhatsAppButton href={whatsapp} />}
     </>

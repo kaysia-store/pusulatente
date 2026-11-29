@@ -9,6 +9,7 @@ export function SiteFooter({
   email,
   instagram,
   facebook,
+  mapsUrl,
 }: {
   name: string;
   phone: string;
@@ -17,11 +18,19 @@ export function SiteFooter({
   email: string;
   instagram: string;
   facebook: string;
+  mapsUrl: string;
 }) {
   const phoneLink = telHref(phone);
+  const place = [address, city].filter(Boolean).join(", ");
+  const cid = mapsUrl.match(/[?&]cid=(\d+)/)?.[1];
+  const mapSrc = cid
+    ? `https://maps.google.com/maps?cid=${cid}&hl=tr&z=16&output=embed`
+    : place
+      ? `https://maps.google.com/maps?q=${encodeURIComponent(place)}&hl=tr&z=16&output=embed`
+      : "";
 
   return (
-    <footer className="border-t border-line bg-sand pb-24">
+    <footer className="border-t border-line bg-sand">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-serif text-2xl">{name}</p>
@@ -53,9 +62,33 @@ export function SiteFooter({
           )}
         </div>
       </div>
-      <div className="mx-auto max-w-6xl px-5 pb-8 text-sm text-ink-soft">
-        © {new Date().getFullYear()} {name}
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-8 text-sm text-ink-soft">
+        <a href="https://kaysia.co" target="_blank" rel="noopener noreferrer">
+          Powered by kaysia.co
+        </a>
+        <p>© {new Date().getFullYear()} {name}</p>
       </div>
+      {mapSrc && (
+        <div className="relative">
+          <iframe
+            title={`${name} harita`}
+            src={mapSrc}
+            className="h-72 w-full border-0 md:h-96"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+          {place && (
+            <a
+              href={mapsUrl || mapSrc}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute bottom-4 left-4 max-w-[min(24rem,calc(100%-6rem))] bg-paper px-4 py-3 text-sm leading-6 text-ink shadow-lg"
+            >
+              {place}
+            </a>
+          )}
+        </div>
+      )}
     </footer>
   );
 }
