@@ -8,7 +8,7 @@ export function LogoMarquee({ items }: { items: ReferenceItem[] }) {
   const sequence = Array.from({ length: copies }, () => logos).flat();
 
   return (
-    <section className="overflow-hidden border-t border-line bg-paper py-12" aria-label="Referanslar">
+    <section className="overflow-hidden border-b border-line bg-paper py-12" aria-label="Referanslar">
       <p className="text-center text-xs tracking-[0.22em] text-brass uppercase">Referanslar</p>
       <div className="logo-marquee mt-8">
         <ul className="logo-track">

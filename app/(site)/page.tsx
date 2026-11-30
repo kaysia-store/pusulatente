@@ -98,6 +98,8 @@ export default async function HomePage() {
         </section>
       )}
 
+      <LogoMarquee items={references} />
+
       <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <h2 className="font-serif text-4xl">Nasıl ilerler</h2>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -168,8 +170,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      <LogoMarquee items={references} />
 
       <section className="bg-ink text-sand">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 md:flex-row md:items-end md:justify-between">
