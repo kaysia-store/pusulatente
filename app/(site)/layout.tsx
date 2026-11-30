@@ -20,7 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         İçeriğe geç
       </a>
       <SiteHeader name={settings.company_name} logoUrl={settings.logo_url} whatsappHref={whatsapp} />
-      <main id="icerik" className="pt-[4.75rem] md:pt-[5.5rem]">
+      <main id="icerik" className="pt-[8.75rem] md:pt-[9.25rem]">
         {children}
       </main>
       <SiteFooter

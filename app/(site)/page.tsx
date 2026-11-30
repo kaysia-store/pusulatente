@@ -29,7 +29,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={businessJsonLd(settings)} />
-      <section className="relative -mt-[4.75rem] min-h-svh overflow-hidden text-sand md:-mt-[5.5rem]">
+      <section className="relative -mt-[8.75rem] min-h-svh overflow-hidden text-sand md:-mt-[9.25rem]">
         <MediaImage
           src={settings.hero_image_url}
           alt=""
@@ -38,7 +38,7 @@ export default async function HomePage() {
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/40 md:bg-gradient-to-r md:from-ink/70 md:via-ink/25 md:to-transparent" />
-        <div className="relative z-10 mx-auto grid min-h-svh max-w-6xl items-center gap-10 px-5 pt-28 pb-16 md:grid-cols-[1.15fr_0.85fr] md:pt-32">
+        <div className="relative z-10 mx-auto grid min-h-svh max-w-6xl items-center gap-10 px-5 pt-40 pb-16 md:grid-cols-[1.15fr_0.85fr] md:pt-44">
           <div className="[text-shadow:0_2px_18px_rgba(20,32,51,0.45)]">
             <p className="text-xs tracking-[0.28em] text-brass-soft uppercase">{settings.tagline}</p>
             <h1 className="mt-4 max-w-xl font-serif text-5xl leading-[1.02] md:text-7xl">
