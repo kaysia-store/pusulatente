@@ -2,7 +2,7 @@ import type { SiteSettings } from "@/lib/types";
 
 export const fallbackSettings: SiteSettings = {
   company_name: "Pusula Tente",
-  tagline: "Ölçüye göre tente ve gölgelendirme",
+  tagline: "Antalya tente ve gölgelendirme",
   phone: "0537 477 89 33",
   whatsapp: "0537 477 89 33",
   email: "",
@@ -10,14 +10,14 @@ export const fallbackSettings: SiteSettings = {
   city: "07100 Muratpaşa/Antalya",
   hours: "",
   about: "",
-  logo_url: "",
-  hero_title: "Mekânınıza göre tente",
+  logo_url: "/images/logo.png",
+  hero_title: "Antalya’da mekânınıza göre tente",
   hero_text:
-    "Keşif, imalat ve montaj. Hangi sistemi kuracağımıza yerinde birlikte karar veririz.",
+    "Muratpaşa’daki atölyemizden keşif, imalat ve montaj. Hangi tente sistemini kuracağımıza yerinde birlikte karar veririz.",
   hero_image_url: "",
-  seo_title: "Pusula Tente | Ölçüye göre tente sistemleri",
+  seo_title: "Antalya Tente | Pusula Tente",
   seo_description:
-    "Pusula Tente; ölçüye göre tente sistemleri için keşif, imalat ve montaj yapar.",
+    "Antalya’da ölçüye göre tente, branda ve gölgelendirme. Keşif, imalat ve montaj Muratpaşa’dan yapılır.",
   instagram: "",
   facebook: "",
   maps_url: "https://maps.google.com/?cid=2794640564828016704",
@@ -30,6 +30,8 @@ export const navLinks = [
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/iletisim", label: "İletişim" },
 ];
+
+export const headerLinks = navLinks.filter((link) => link.href !== "/iletisim");
 
 export const steps = [
   {
@@ -68,6 +70,7 @@ export function displaySettings(settings: SiteSettings): SiteSettings {
     hero_text: settings.hero_text || fallbackSettings.hero_text,
     seo_title: settings.seo_title || fallbackSettings.seo_title,
     seo_description: settings.seo_description || fallbackSettings.seo_description,
+    logo_url: settings.logo_url || fallbackSettings.logo_url,
   };
 }
 

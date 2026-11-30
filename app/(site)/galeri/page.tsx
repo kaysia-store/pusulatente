@@ -12,8 +12,8 @@ import {
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMeta(
-  "Galeri",
-  "Pusula Tente hizmet ve uygulama fotoğrafları. Panelden değişen görseller bu galeride toplanır.",
+  "Antalya Tente Fotoğrafları",
+  "Antalya tente ve branda uygulamalarından fotoğraflar. Yayındaki hizmet ve iş görselleri bu galeride toplanır.",
   "/galeri",
 );
 
@@ -84,7 +84,7 @@ export default async function GaleriPage() {
     <>
       <PageHero
         kicker="Galeri"
-        title="Fotoğraf galerisi"
+        title="Antalya tente fotoğrafları"
         text="Yayındaki hizmet ve iş görselleri bir arada. Panelden değiştirilen her kare burada da güncellenir."
       />
       <div className="mx-auto max-w-6xl px-5 py-14">

@@ -1,9 +1,10 @@
 import { ReferenceForm } from "@/components/admin/reference-form";
+import { AdminBack } from "@/components/admin/ui";
 
 export default function YeniReferansPage() {
   return (
-    <div>
-      <h1 className="mb-8 font-serif text-4xl">Yeni referans</h1>
+    <div className="grid gap-4">
+      <AdminBack href="/admin/referanslar" title="Yeni referans" />
       <ReferenceForm />
     </div>
   );

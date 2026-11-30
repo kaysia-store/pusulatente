@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ProjectForm } from "@/components/admin/project-form";
+import { AdminBack } from "@/components/admin/ui";
 import { getProjectById, listProjectImages } from "@/lib/data";
 
 export default async function IsDuzenlePage({ params }: { params: Promise<{ id: string }> }) {
@@ -9,8 +10,8 @@ export default async function IsDuzenlePage({ params }: { params: Promise<{ id: 
   const images = await listProjectImages(project.id);
 
   return (
-    <div>
-      <h1 className="mb-8 font-serif text-4xl">İşi düzenle</h1>
+    <div className="grid gap-4">
+      <AdminBack href="/admin/isler" title="İş düzenle" />
       <ProjectForm project={project} images={images} />
     </div>
   );

@@ -6,8 +6,8 @@ import { pageMeta } from "@/lib/metadata";
 import { steps } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Hakkımızda",
-  "Pusula Tente; keşif, imalat ve montaj ile ölçüye göre tente yapar.",
+  "Antalya Tente Atölyesi",
+  "Pusula Tente, Antalya Muratpaşa’da ölçüye göre tente ve gölgelendirme yapar. Keşif, imalat ve montaj aynı ekipte yürür.",
   "/hakkimizda",
 );
 
@@ -23,8 +23,8 @@ export default async function HakkimizdaPage() {
             <RichText text={settings.about} />
           ) : (
             <p className="max-w-xl leading-7 text-ink-soft">
-              Firma tanıtımı hazırlanıyor. Keşif, ölçü, imalat ve montaj aynı ekip tarafından
-              yürütülür.
+              Pusula Tente, Antalya Muratpaşa’da tente ve gölgelendirme işi yapar. Keşif, ölçü,
+              imalat ve montaj aynı ekip tarafından yürütülür.
             </p>
           )}
         </div>

@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hizmet düzenle — Mafsallı tente</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142033',
+        'on-primary': '#faf7f2',
+        'brass': '#8a5a32',
+        'on-brass': '#faf7f2',
+        'brass-tint': '#f5ebe0',
+        'on-brass-tint': '#673d17',
+        'surface': '#f3eee6',
+        'on-surface': '#142033',
+        'surface-card': '#faf7f2',
+        'on-surface-card': '#142033',
+        'surface-well': '#ebe4d8',
+        'on-surface-well': '#142033',
+        'on-surface-muted': '#3d4b5e',
+        'outline': '#d6cec1',
+        'outline-subtle': '#e5dfd4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'row-min': '56px',
+      },
+      fontFamily: {
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'screen-push': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'screen-push': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'screen-push': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar (Pusula + Ayarlar + Siteyi aç) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-subtle px-lg h-14 flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <a href="../hizmetler/Hizmetler.html" aria-label="Geri" class="w-9 h-9 -ml-sm rounded-full text-on-surface inline-flex items-center justify-center hover:bg-surface-well">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+        </a>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hizmet düzenle</h1>
+      </div>
+      <div class="flex items-center gap-sm">
+        <a href="../ayarlar/Ayarlar.html" aria-label="Ayarlar" class="w-9 h-9 rounded-full text-on-surface inline-flex items-center justify-center hover:bg-surface-well">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </a>
+        <a href="#site" class="min-h-[36px] px-md rounded-full border border-outline bg-surface-card text-on-surface inline-flex items-center gap-xs hover:bg-surface-well">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Siteyi aç</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="flex-1 px-lg pt-lg pb-xl flex flex-col gap-lg">
+      <!-- Kapak fotoğrafı -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline-subtle p-lg flex flex-col gap-md">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kapak fotoğrafı</span>
+        <div class="relative rounded-md overflow-hidden bg-surface-well aspect-[16/9]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMYCzh2zTY7g-jh8l1IRd6YYDkPc3suo4ifdD6vkxvIgdJPXEvckd4fP1johyUScCXreidoliofXFtNwovAdnx1u7gzRZ5YKZtDKYsp-gAHiRjjwtVrq3ykh2F4ZpoQ8E_WYQ0pOTwsXkRXZ6mL_sKhOM3PPZjEpPkvRjRn2rCeZKbqk-cF-AKfUi6yhfgkuLyhjJdlD7TeSuxEIf3mFCgnBpxYB2Qb6k8D7pKj-F5xZk7vbXBKHWE" alt="Mafsallı tente kapak fotoğrafı" class="w-full h-full object-cover">
+        </div>
+        <button type="button" class="min-h-[44px] w-full rounded-md bg-surface-well text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Fotoğrafı değiştir</span>
+        </button>
+      </section>
+
+      <!-- Başlık & Sayfa adresi -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline-subtle p-lg flex flex-col gap-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Başlık</span>
+          <input type="text" value="Mafsallı tente" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sayfa adresi</span>
+          <div class="min-h-[44px] px-md rounded-md bg-surface-well border border-outline-subtle flex items-center">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">/hizmetler/mafsalli-tente</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kısa açıklama & Metin -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline-subtle p-lg flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kısa açıklama</span>
+          <textarea rows="2" class="w-full px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">Balkon, teras ve dükkân önleri için alüminyum kollu, açılır kapanır tente sistemi.</textarea>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Metin</span>
+          <textarea rows="6" class="w-full px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface leading-relaxed focus:border-brass focus:ring-0 focus:outline-none">Antalya güneşi altında uzun ömürlü gölgelik sağlayan akrilik kumaş seçenekleri ve elektrostatik toz boyalı alüminyum mekanizma ile üretilir. İsteğe göre manuel kol veya Somfy motorlu kumanda sistemi uygulanır. Yerinde ücretsiz keşif ve ölçü sonrası atölyemizde hazırlanır.</textarea>
+        </label>
+      </section>
+
+      <!-- Galeri -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline-subtle p-lg flex flex-col gap-md">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Galeri</span>
+        <div class="flex items-center gap-sm overflow-x-auto pb-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMYCzh2zTY7g-jh8l1IRd6YYDkPc3suo4ifdD6vkxvIgdJPXEvckd4fP1johyUScCXreidoliofXFtNwovAdnx1u7gzRZ5YKZtDKYsp-gAHiRjjwtVrq3ykh2F4ZpoQ8E_WYQ0pOTwsXkRXZ6mL_sKhOM3PPZjEpPkvRjRn2rCeZKbqk-cF-AKfUi6yhfgkuLyhjJdlD7TeSuxEIf3mFCgnBpxYB2Qb6k8D7pKj-F5xZk7vbXBKHWE" alt="Mafsallı tente detayı 1" class="w-20 h-20 rounded-md object-cover shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrASIGbYyBYHRgT_R2F1vpgiz8fPjlWCSDCmDTZRrL7l5e6VL_gX3ResDcElZ6FpGV1n899bwebw24nfyYCkh1B35IYQqgZ1ssqYGPF61hhnqjBtHcTUItcihTRxe_-SjAnZZzAngAu4iWmogAaT7FcF6JrgsNLhRnOcM15upoXZ9P2-rEWyHtnJojSN2tSkrmz9zttUozx3EVTE7HHFGHZ9sNCC6GUTZNyFPYLXpb1onYyY" alt="Mafsallı tente detayı 2" class="w-20 h-20 rounded-md object-cover shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUcRgBp3S1jvgLMB8WTsB4GRrvQF5NuusBkCPmi61GqITlKv3QMd-7Fxveaf3Jh7Pmlnpv16f9eIpDL1wZcNlfssXiRKgVajrWooSPzozPULFCP6TJ6dM61hF85IrOJgrmcXzEHrsbh6pHmaRBXwt-TqOgS95ua8KjdRBhf9ktnUto-mzMUZN2QqkH590oPIdW-5_RftMdJCfVj2ymbFNaJLA_8tAuVutRqEA63BoHkxg6sA" alt="Mafsallı tente detayı 3" class="w-20 h-20 rounded-md object-cover shrink-0">
+          <button type="button" aria-label="Galeriye fotoğraf ekle" class="w-20 h-20 rounded-md border-2 border-dashed border-outline bg-surface-well text-on-surface-muted flex flex-col items-center justify-center gap-xs shrink-0 hover:border-brass hover:text-brass">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ekle</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Google'da görünen (collapsed) -->
+      <details class="bg-surface-card rounded-lg border border-outline-subtle p-lg group">
+        <summary class="min-h-[40px] flex items-center justify-between cursor-pointer list-none">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Google’da görünen</span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+        </summary>
+        <div class="pt-md flex flex-col gap-md border-t border-outline-subtle mt-sm">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">SEO başlığı</span>
+            <input type="text" value="Mafsallı Tente Antalya | Pusula Tente" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">SEO açıklaması</span>
+            <textarea rows="3" class="w-full px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">Antalya’da özel ölçü mafsallı tente üretimi ve montajı. Dayanıklı akrilik kumaş ve alüminyum kol sistemleri.</textarea>
+          </label>
+        </div>
+      </details>
+
+      <!-- Yayında switch -->
+      <div class="min-h-row-min bg-surface-card rounded-lg border border-outline-subtle px-lg py-md flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Yayında</span>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" checked class="sr-only peer" aria-label="Yayında">
+          <div class="w-12 h-7 bg-surface-well border border-outline rounded-full peer peer-checked:bg-brass peer-checked:border-brass after:content-[&#39;&#39;] after:absolute after:top-[3px] after:left-[3px] after:bg-surface-card after:rounded-full after:h-[22px] after:w-[22px] after:transition-transform peer-checked:after:translate-x-5"></div>
+        </label>
+      </div>
+    </main>
+
+    <!-- Sticky Action Footer above Tab Bar -->
+    <div class="sticky bottom-0 z-30 bg-surface border-t border-outline-subtle">
+      <div class="px-lg pt-md pb-xs flex flex-col items-center gap-xs">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-row-min px-xl py-md rounded-lg bg-primary text-on-primary inline-flex items-center justify-center transition-colors duration-tap-feedback ease-tap-feedback hover:opacity-90 active:scale-[0.99]">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Kaydet</span>
+        </button>
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="min-h-[40px] px-lg rounded-lg text-on-surface-muted inline-flex items-center justify-center hover:text-on-surface">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Sil</span>
+        </button>
+      </div>
+
+      <!-- Bottom Tab Bar -->
+      <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Ana menü" class="w-full bg-surface-card border-t border-outline-subtle pt-sm pb-lg px-xs">
+        <div role="tablist" class="grid grid-cols-5 items-center">
+          <a href="../ozet/Ozet.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Özet</span>
+          </a>
+          <a href="../hizmetler/Hizmetler.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-xs py-xs text-brass">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Hizmetler</span>
+          </a>
+          <a href="../isler/Isler.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">architecture</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">İşler</span>
+          </a>
+          <a href="../referanslar/Referanslar.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Referanslar</span>
+          </a>
+          <a href="../gorseller/Gorseller.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Görseller</span>
+          </a>
+        </div>
+        <div class="mt-md flex justify-center">
+          <div class="w-32 h-1 rounded-full bg-primary opacity-20"></div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+
+</body></html>

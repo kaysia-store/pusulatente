@@ -1,56 +1,88 @@
 import Link from "next/link";
-import { getSettings, listProjects, listReferences, listServices, probeDatabase } from "@/lib/data";
+import { Icon } from "@/components/admin/icon";
+import { getSettings, listProjects, listReferences, listServices } from "@/lib/data";
 
-export default async function AdminHomePage() {
-  const [settings, services, projects, references, dbError] = await Promise.all([
+export default async function AdminHomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ kayit?: string }>;
+}) {
+  const { kayit } = await searchParams;
+  const [settings, services, projects, references] = await Promise.all([
     getSettings(),
     listServices(false),
     listProjects(false),
     listReferences(false),
-    probeDatabase(),
   ]);
 
-  const checks = [
-    { ok: Boolean(settings.whatsapp), label: "WhatsApp numarası", href: "/admin/ayarlar" },
-    { ok: Boolean(settings.address), label: "Adres", href: "/admin/ayarlar" },
-    { ok: Boolean(settings.about), label: "Hakkımızda metni", href: "/admin/ayarlar" },
-    { ok: services.items.some((item) => item.published), label: "Yayında bir hizmet", href: "/admin/hizmetler" },
-    { ok: projects.items.some((item) => item.published), label: "Yayında bir iş", href: "/admin/isler" },
-    { ok: references.items.some((item) => item.published), label: "Yayında bir referans", href: "/admin/referanslar" },
+  const cards = [
+    {
+      label: "WhatsApp numarası",
+      value: settings.whatsapp ? "Tamam" : "Eksik",
+      href: "/admin/ayarlar",
+      missing: !settings.whatsapp,
+    },
+    {
+      label: "Adres",
+      value: settings.address ? "Tamam" : "Eksik",
+      href: "/admin/ayarlar",
+      missing: !settings.address,
+    },
+    {
+      label: "Hakkımızda metni",
+      value: settings.about ? "Tamam" : "Eksik",
+      href: "/admin/ayarlar#hakkimizda",
+      missing: !settings.about,
+    },
+    {
+      label: "Yayında hizmet",
+      value: String(services.items.filter((item) => item.published).length),
+      href: "/admin/hizmetler",
+      missing: false,
+    },
+    {
+      label: "Yayında iş",
+      value: String(projects.items.filter((item) => item.published).length),
+      href: "/admin/isler",
+      missing: false,
+    },
+    {
+      label: "Yayında referans",
+      value: String(references.items.filter((item) => item.published).length),
+      href: "/admin/referanslar",
+      missing: false,
+    },
   ];
 
   return (
-    <div>
-      <h1 className="font-serif text-4xl">Özet</h1>
-      <p className="mt-3 max-w-xl text-ink-soft">
-        Firma bilgisi, hizmet sayfaları, işler ve referanslar buradan yönetilir. Yeni bir tente
-        tipi, yeni bir hizmet sayfası açar.
-      </p>
-      {dbError && dbError !== "Supabase ortam değişkenleri yok." && (
-        <p className="mt-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-          Veritabanı: {dbError}. SQL dosyasını Supabase SQL Editor&apos;de çalıştırın.
+    <div className="grid gap-6">
+      <div>
+        <h1 className="font-title text-3xl font-bold tracking-tight">Özet</h1>
+        <p className="mt-1 text-[15px] leading-6 text-[#3d4b5e]">Sitede görünen her şey burada.</p>
+      </div>
+      {kayit === "yok" && (
+        <p className="rounded-2xl border border-[#8a5a32] bg-[#f5ebe0] px-4 py-3 text-sm text-[#673d17]">
+          Bu önizlemede kayıt yazılmaz. Supabase bağlanınca kaydet ve sil çalışır.
         </p>
       )}
-      <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-        {checks.map((check) => (
-          <li key={check.label} className="border border-line bg-paper">
-            <Link href={check.href} className="flex items-center justify-between gap-3 px-4 py-4">
-              <span>{check.label}</span>
-              <span className={check.ok ? "text-brass" : "text-ink-soft"}>
-                {check.ok ? "Tamam" : "Eksik"}
+      <ul className="grid gap-3 md:grid-cols-2">
+        {cards.map((card) => (
+          <li key={card.label}>
+            <Link
+              href={card.href}
+              className={`flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-[#faf7f2] px-4 py-3 hover:bg-[#ebe4d8] ${card.missing ? "border-2 border-[#8a5a32]" : "border border-[#e5dfd4]"}`}
+            >
+              <span className="font-title text-base font-semibold">{card.label}</span>
+              <span className="flex items-center gap-1">
+                <span className={`text-sm tabular-nums ${card.missing ? "font-semibold text-[#8a5a32]" : "text-[#3d4b5e]"}`}>
+                  {card.value}
+                </span>
+                <Icon name="chevron_right" className={card.missing ? "text-[#8a5a32]" : "text-[#3d4b5e]"} />
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/admin/hizmetler/yeni" className="btn">
-          Hizmet sayfası aç
-        </Link>
-        <Link href="/admin/isler/yeni" className="btn-line">
-          İş ekle
-        </Link>
-      </div>
     </div>
   );
 }

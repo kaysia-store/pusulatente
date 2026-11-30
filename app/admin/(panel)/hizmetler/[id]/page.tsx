@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ServiceForm } from "@/components/admin/service-form";
+import { AdminBack } from "@/components/admin/ui";
 import { getServiceById, listServiceImages } from "@/lib/data";
 
 export default async function HizmetDuzenlePage({
@@ -13,8 +14,8 @@ export default async function HizmetDuzenlePage({
   const images = await listServiceImages(service.id);
 
   return (
-    <div>
-      <h1 className="mb-8 font-serif text-4xl">Hizmeti düzenle</h1>
+    <div className="grid gap-4">
+      <AdminBack href="/admin/hizmetler" title="Hizmet düzenle" />
       <ServiceForm service={service} images={images} />
     </div>
   );

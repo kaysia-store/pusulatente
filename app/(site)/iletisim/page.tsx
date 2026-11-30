@@ -5,8 +5,8 @@ import { pageMeta } from "@/lib/metadata";
 import { telHref, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "İletişim",
-  "Pusula Tente ile WhatsApp üzerinden keşif için iletişime geçin.",
+  "Antalya Tente İletişim",
+  "Antalya’da tente keşfi için Pusula Tente’ye WhatsApp’tan yazın. Atölye Muratpaşa’dadır.",
   "/iletisim",
 );
 
@@ -20,8 +20,8 @@ export default async function IletisimPage() {
     <>
       <PageHero
         kicker="İletişim"
-        title="Keşif için yazın"
-        text="Ölçü ve sistem seçimini yerinde konuşuruz."
+        title="Antalya’da keşif için yazın"
+        text="Ölçü ve tente sistemini yerinde konuşuruz. Atölye Muratpaşa’dadır."
       />
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-2">
         <div className="grid content-start gap-5">

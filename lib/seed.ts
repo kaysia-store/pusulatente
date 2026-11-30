@@ -54,9 +54,9 @@ export const seedServices: Service[] = [
     "mafsalli-tente",
     "Mafsallı tente",
     "Kol mekanizmasıyla açılıp toplanan mafsallı tente; teras, balkon ve dükkan önü için ölçüye göre hazırlanır.",
-    "Mafsallı Tente",
-    "Mafsallı tente sistemleri teras, balkon ve dükkan önüne ölçü alınarak uygulanır. Keşif, imalat ve montaj Pusula Tente tarafından yapılır.",
-    `Mafsallı tente, duvara veya taşıyıcı profile bağlanan kollarla açılan ve kullanılmadığı zaman toplanan bir gölgeliktir. Güneş açısı değiştikçe kolun eğimi ayarlanır; kumaş gergin kalır, su birikmesi azalır.
+    "Antalya Mafsallı Tente",
+    "Antalya’da mafsallı tente; teras, balkon ve dükkan önüne ölçü alınarak kurulur. Keşif, imalat ve montaj Muratpaşa’dan yapılır.",
+    `Antalya’da mafsallı tente, duvara veya taşıyıcı profile bağlanan kollarla açılan ve kullanılmadığı zaman toplanan bir gölgeliktir. Güneş açısı değiştikçe kolun eğimi ayarlanır; kumaş gergin kalır, su birikmesi azalır.
 
 Pusula Tente mafsallı sistemleri yerinde ölçüyle hazırlar. Genişlik, çıkıntı ve montaj yüksekliği mekâna göre belirlenir.
 
@@ -82,9 +82,9 @@ Keşifte cephe, güneş yönü ve yağmur akışı birlikte konuşulur. Uygun ol
     "cift-acilir-mafsalli-tente",
     "Çift açılır mafsallı tente",
     "İki yana açılan mafsallı tente, ortaya aldığı alanı iki yönden gölgeler. Geniş teras ve sıralı oturma için uygundur.",
-    "Çift Açılır Mafsallı Tente",
-    "Çift açılır mafsallı tente, geniş teras ve kafe oturmalarında iki yöne gölge verir. Ölçü, kol seçimi ve montaj yerinde yapılır.",
-    `Çift açılır mafsallı tente, tek koldan değil iki yönden açılır. Ortadaki taşıyıcıdan iki kanat çıkar; ortaya alınan masa sırası veya geniş teras tek parça gibi gölgelenir.
+    "Antalya Çift Açılır Mafsallı Tente",
+    "Antalya’da çift açılır mafsallı tente, geniş teras ve kafe oturmalarında iki yöne gölge verir. Ölçü ve montaj yerinde yapılır.",
+    `Antalya’da çift açılır mafsallı tente, tek koldan değil iki yönden açılır. Ortadaki taşıyıcıdan iki kanat çıkar; ortaya alınan masa sırası veya geniş teras tek parça gibi gölgelenir.
 
 Tek yöne bakan dar bir balkon için genellikle klasik mafsallı tente yeter. Çift açılır model, oturmanın iki yanında da güneş varsa anlam kazanır.
 
@@ -109,9 +109,9 @@ Kurulumdan önce oturma planı konuşulur. Masa dizilimi belli olmadan kol boyu 
     "koruklu-tente",
     "Körüklü tente",
     "Körük gibi katlanan tente, dükkan ve kaldırım üstünde geniş bir alanı örter; kullanılmadığında toplanır.",
-    "Körüklü Tente",
-    "Körüklü tente dükkan önü ve kaldırım üstü için katlanır sistemdir. Genişlik ve saçak payı ölçüye göre belirlenir.",
-    `Körüklü tente, makas kollarla katlanan ve açıldığında düz bir saçak oluşturan sistemdir. Mafsallı tenteye göre daha geniş bir alın boyunu tek parçada örtmek için tercih edilir. Kumaş kat yerlerinden toplanır, vitrin veya kapı önü açılabilir kalır.
+    "Antalya Körüklü Tente",
+    "Antalya’da körüklü tente, dükkan önü ve kaldırım üstü için katlanır. Genişlik ve saçak payı ölçüye göre belirlenir.",
+    `Antalya’da körüklü tente, makas kollarla katlanan ve açıldığında düz bir saçak oluşturan sistemdir. Mafsallı tenteye göre daha geniş bir alın boyunu tek parçada örtmek için tercih edilir. Kumaş kat yerlerinden toplanır, vitrin veya kapı önü açılabilir kalır.
 
 ## Nerede kullanılır
 
@@ -135,9 +135,9 @@ Keşifte cephe boyu, kapı yerleri ve yağmur inişi birlikte işaretlenir.`,
     "sabit-tente",
     "Sabit tente",
     "Sabit tente, çelik veya alüminyum iskelet üzerine gerilen, sürekli duran bir örtüdür. Teras ve geçişlerde dört mevsim yerinde kalır.",
-    "Sabit Tente",
-    "Sabit tente, iskelet üzerine gerilen sürekli gölgeliktir. Teras, geçit ve dükkan saçağında ölçüye göre kurulur.",
-    `Sabit tente açılıp kapanmaz. İskelet mekâna göre kurulur, kumaş veya branda üzerine gerilir. Eğim, suyun birikmeden akması için verilir. Rüzgarı çok alan yerde açıklıklar ve bağlantı noktaları buna göre sıklaştırılır.
+    "Antalya Sabit Tente",
+    "Antalya’da sabit tente, iskelet üzerine gerilen sürekli gölgeliktir. Teras, geçit ve dükkan saçağında ölçüye göre kurulur.",
+    `Antalya’da sabit tente açılıp kapanmaz. İskelet mekâna göre kurulur, kumaş veya branda üzerine gerilir. Eğim, suyun birikmeden akması için verilir. Rüzgarı çok alan yerde açıklıklar ve bağlantı noktaları buna göre sıklaştırılır.
 
 Toplanabilir bir sistem isteniyorsa mafsallı veya körüklü tente daha doğru seçimdir. Gölgenin sürekli kalması gerekiyorsa sabit model sade ve dayanıklı bir çözümdür.
 
@@ -163,9 +163,9 @@ Toplanabilir bir sistem isteniyorsa mafsallı veya körüklü tente daha doğru 
     "kafe-restoran-tente",
     "Kafe ve restoran tente",
     "Kafe ve restoran tenteleri açık oturmayı güneşten ve kısa süreli yağmurdan korur. Düzen, masa planına göre kurulur.",
-    "Kafe ve Restoran Tente",
-    "Kafe ve restoran tenteleri açık oturma alanını güneş ve yağmura karşı düzenler. Mafsallı, körüklü veya sabit sistem masa planına göre seçilir.",
-    `Kafe ve restoran tenteleri tek bir model değildir. Dar cephede mafsallı tente, kaldırım boyundaki vitrinde körüklü tente, sürekli açık bahçede sabit tente veya şemsiye daha doğru olur. Seçim, masa sırasına ve cephenin rüzgarına göre yapılır.
+    "Antalya Kafe ve Restoran Tente",
+    "Antalya’da kafe ve restoran tenteleri açık oturmayı güneş ve yağmura göre düzenler. Sistem, masa planına göre seçilir.",
+    `Antalya’da kafe ve restoran tenteleri tek bir model değildir. Dar cephede mafsallı tente, kaldırım boyundaki vitrinde körüklü tente, sürekli açık bahçede sabit tente veya şemsiye daha doğru olur. Seçim, masa sırasına ve cephenin rüzgarına göre yapılır.
 
 Amaç vitrini kapatmak değil, oturan misafirin günün büyük bölümünde gölgede kalmasıdır. Kumaş rengi mekânın cephesine eşlik eder; logo veya yazı bu sayfanın konusu değildir.
 
@@ -191,9 +191,9 @@ Keşif, servis saatinden önce veya sonra, masa dizilişi yerindeyken daha net s
     "seffaf-branda",
     "Şeffaf branda",
     "Şeffaf branda, görüşü kapatmadan rüzgarı ve yağmuru keser. Teras, kafe ve kış bahçesi cephelerinde kullanılır.",
-    "Şeffaf Branda",
-    "Şeffaf branda teras, kafe ve kış bahçesi cephelerini görüşü kapatmadan kapatır. Kalınlık ve montaj şekli yerinde seçilir.",
-    `Şeffaf branda, saydam PVC esaslı bir kapatma malzemesidir. Cam kadar sert değildir; buna karşılık geniş yüzeylerde daha hafif bir çözüm sunar. Doğru gerildiğinde dışarıyı gösterir, rüzgarı ve yağmuru içeride tutar.
+    "Antalya Şeffaf Branda",
+    "Antalya’da şeffaf branda, teras ve kafe cephesini görüşü kapatmadan kapatır. Kalınlık ve montaj yerinde seçilir.",
+    `Antalya’da şeffaf branda, saydam PVC esaslı bir kapatma malzemesidir. Cam kadar sert değildir; buna karşılık geniş yüzeylerde daha hafif bir çözüm sunar. Doğru gerildiğinde dışarıyı gösterir, rüzgarı ve yağmuru içeride tutar.
 
 Her açıklığa aynı kalınlık uymaz. Rüzgarlı cephe, sürgülü kullanım veya sabit pencere gibi duracak bir yüzey farklı montaj ister.
 
@@ -219,9 +219,9 @@ Her açıklığa aynı kalınlık uymaz. Rüzgarlı cephe, sürgülü kullanım 
     "kis-bahcesi",
     "Kış bahçesi",
     "Kış bahçesi, teras veya bahçeyi dört mevsim kullanılan kapalı bir odaya çeviren taşıyıcılı sistemdir.",
-    "Kış Bahçesi",
-    "Kış bahçesi sistemleri teras ve bahçeyi kapalı yaşam alanına çevirir. Taşıyıcı, çatı eğimi ve cephe malzemesi ölçüye göre kurulur.",
-    `Kış bahçesi, mevcut terasa veya bağımsız bir alana kurulan kapalı mekândır. Çatı ve yan yüzeyler taşıyıcı bir iskelete oturur. Yüzey cam, polikarbon veya şeffaf branda olabilir. Seçim, alanın ne kadar süre kullanılacağına ve rüzgar yüküne göre yapılır.
+    "Antalya Kış Bahçesi",
+    "Antalya’da kış bahçesi, teras ve bahçeyi kapalı alana çevirir. Taşıyıcı, çatı eğimi ve cephe malzemesi ölçüye göre kurulur.",
+    `Antalya’da kış bahçesi, mevcut terasa veya bağımsız bir alana kurulan kapalı mekândır. Çatı ve yan yüzeyler taşıyıcı bir iskelete oturur. Yüzey cam, polikarbon veya şeffaf branda olabilir. Seçim, alanın ne kadar süre kullanılacağına ve rüzgar yüküne göre yapılır.
 
 Bu bir perde değildir. Zeminden çatıya kadar bir hacim kurulur. Eğim ve su inişi baştan çözülmezse çatıda birikinti oluşur.
 
@@ -247,9 +247,9 @@ Keşifte kışın oturulacak saat ile yazın açılmak istenen kenar birlikte i�
     "gunes-semsiyesi",
     "Güneş şemsiyesi",
     "Bahçe ve kafe için büyük güneş şemsiyesi. Masa üstünü gölgeler; sabit bir iskelet gerektirmez.",
-    "Güneş Şemsiyesi",
-    "Kafe ve bahçe güneş şemsiyeleri masa üstünü gölgeler. Çap, gövde ve zemin ayağı kullanım yerine göre seçilir.",
-    `Güneş şemsiyesi, bahçe ve kafe masasının üstünü örten büyük bir gölgeliktir. Yağmur şemsiyesiyle karıştırılmamalıdır. Gövde ortaya veya kenara gelir; kumaş açıldığında masayı ve sandalyeleri içine alır.
+    "Antalya Güneş Şemsiyesi",
+    "Antalya’da güneş şemsiyesi, kafe ve bahçe masasının üstünü gölgeler. Çap ve zemin ayağı kullanım yerine göre seçilir.",
+    `Antalya’da güneş şemsiyesi, bahçe ve kafe masasının üstünü örten büyük bir gölgeliktir. Yağmur şemsiyesiyle karıştırılmamalıdır. Gövde ortaya veya kenara gelir; kumaş açıldığında masayı ve sandalyeleri içine alır.
 
 Sabit bir saçak kurulamayacak bahçelerde, şemsiye masayı yerinden oynatmadan gölge verir. Rüzgarlı alanda ayak ağırlığı ve kapanabilir olması belirleyicidir.
 
@@ -275,9 +275,9 @@ Keşifte masa ölçüsü ve rüzgarın geldiği yön yeterlidir. Büyük bir ten
     "kamelya",
     "Kamelya",
     "Kamelya, bahçede oturmak için kurulan çatılı dinlenme alanıdır. Ahşap veya metal iskelet üzerine örtü gerilir.",
-    "Kamelya",
-    "Bahçe kamelyası, oturmak için kurulan çatılı alandır. Ölçü, zemin ve çatı örtüsü yerinde belirlenir.",
-    `Kamelya, bahçenin içinde kendi başına duran küçük bir çatılı alandır. Bank, masa veya boş bir zemin etrafına kurulur. İskelet ahşap ya da metal olabilir. Çatı kumaş, branda veya daha kapalı bir örtüyle tamamlanır.
+    "Antalya Kamelya",
+    "Antalya’da bahçe kamelyası, oturmak için kurulan çatılı alandır. Ölçü, zemin ve çatı örtüsü yerinde belirlenir.",
+    `Antalya’da kamelya, bahçenin içinde kendi başına duran küçük bir çatılı alandır. Bank, masa veya boş bir zemin etrafına kurulur. İskelet ahşap ya da metal olabilir. Çatı kumaş, branda veya daha kapalı bir örtüyle tamamlanır.
 
 Kış bahçesinden farkı, dört mevsim kapalı bir oda olmak zorunda olmamasıdır. Yazın gölge, yağmurda üstü kapalı bir oturma verir. Yanlar açık kalabilir veya sonradan şeffaf branda ile kapatılabilir.
 
@@ -303,9 +303,9 @@ Yerleşim, bahçedeki yol ve mevcut ağaçlara göre çizilir.`,
     "otopark-brandasi",
     "Otopark brandası",
     "Otopark brandası, araç üstünü güneş, yağmur ve doludan koruyan gergin bir örtüdür. Tek araçtan sıralı park alanına kadar kurulur.",
-    "Otopark Brandası",
-    "Otopark brandası araçları güneş ve yağmurdan korur. Tek araçlık veya sıralı alanlar için direk aralığı ve eğim yerinde hesaplanır.",
-    `Otopark brandası, araçların üstüne gerilen taşıyıcılı bir örtüdür. Amaç aracı kilitli bir garaja almak değil; güneşin solmasını, yağmurun ve dolunun üst yüzeye vurmasını azaltmaktır. Branda gergin durur, ortasında su göllenmez.
+    "Antalya Otopark Brandası",
+    "Antalya’da otopark brandası araçları güneş ve yağmurdan korur. Direk aralığı ve eğim yerinde hesaplanır.",
+    `Antalya’da otopark brandası, araçların üstüne gerilen taşıyıcılı bir örtüdür. Amaç aracı kilitli bir garaja almak değil; güneşin solmasını, yağmurun ve dolunun üst yüzeye vurmasını azaltmaktır. Branda gergin durur, ortasında su göllenmez.
 
 Tek araçlık bir ev önü ile sıralı bir saha aynı detay değildir. Direk aralığı, araç yüksekliği ve dönüş payı değişir.
 
@@ -331,9 +331,9 @@ Keşifte araç boyu, adedi ve zeminin toprak ya da beton olduğu görülür.`,
     "kamyonet-brandasi",
     "Kamyonet brandası",
     "Kamyonet brandası, kasanın üstünü örter. Yükü yağmurdan ve tozdan korur; sürgülü veya sabit olarak dikilir.",
-    "Kamyonet Brandası",
-    "Kamyonet brandası kasa üstünü yağmur ve toza karşı kapatır. Kasa ölçüsüne göre sabit veya sürgülü hazırlanır.",
-    `Kamyonet brandası, açık kasanın ölçüsüne göre dikilen bir örtüdür. Kasa eni, boyu ve istenen iç yükseklik brandanın kalıbını belirler. Sabit gergi, yükün sürekli kapalı kalacağı işlerde yeter. Sık sık yük alınıp veriliyorsa yan veya arka sürgü daha kullanışlıdır.
+    "Antalya Kamyonet Brandası",
+    "Antalya’da kamyonet brandası, kasa üstünü yağmur ve toza karşı kapatır. Kasa ölçüsüne göre sabit veya sürgülü hazırlanır.",
+    `Antalya’da kamyonet brandası, açık kasanın ölçüsüne göre dikilen bir örtüdür. Kasa eni, boyu ve istenen iç yükseklik brandanın kalıbını belirler. Sabit gergi, yükün sürekli kapalı kalacağı işlerde yeter. Sık sık yük alınıp veriliyorsa yan veya arka sürgü daha kullanışlıdır.
 
 Hazır, her kasaya uyan bir branda çoğu zaman potluk yapar. Potluk su tutar ve yolda ses çıkarır. Bu yüzden kasa yerinde ölçülür.
 
@@ -359,9 +359,9 @@ Aracı getirmeden fotoğrafla yaklaşık konuşulabilir; kesim için kasa ölç�
     "tekne-brandasi",
     "Tekne brandası",
     "Tekne brandası, karada veya bağlama yerinde tekneyi güneş, yağmur ve tozdan koruyan ölçüye dikilmiş örtüdür.",
-    "Tekne Brandası",
-    "Tekne brandası, tekneyi güneş, yağmur ve tozdan korumak için tekne ölçüsüne göre dikilir. Kışlık örtü ve seyir brandası ayrı ihtiyaçlardır.",
-    `Tekne brandası, teknenin formuna göre kalıp çıkararak dikilir. Düz bir branda güverteye yapışır, su biriktirir ve bağcıkları zorlar. Kamara, korkuluk ve direk payı brandanın içine işlenir.
+    "Antalya Tekne Brandası",
+    "Antalya’da tekne brandası, tekneyi güneş, yağmur ve tozdan korumak için tekne ölçüsüne göre dikilir.",
+    `Antalya’da tekne brandası, teknenin formuna göre kalıp çıkararak dikilir. Düz bir branda güverteye yapışır, su biriktirir ve bağcıkları zorlar. Kamara, korkuluk ve direk payı brandanın içine işlenir.
 
 Kışın karada duran tekne ile denizde bağlı tekne aynı örtüyü istemez. Kışlık örtü tekneyi tamamen sarar. Seyir veya güneş brandası ise kokpit ya da baş üstü gibi bir bölgeyi açık bırakır.
 
@@ -387,9 +387,9 @@ Tekne yerindeyken ölçü alınır. Fotoğraf model hakkında fikir verir, kalı
     "golf-araci-buggy-brandasi",
     "Golf aracı ve buggy brandası",
     "Golf aracı ve buggy brandası, açık kabini yağmur ve güneşten kapatır. Araç ölçüsüne göre şeffaf pencereli dikilebilir.",
-    "Golf Aracı Brandası",
-    "Golf aracı ve buggy brandası açık kabini yağmur ve güneşe karşı kapatır. Kalıp, kapı ve cam payı araç üzerinden çıkarılır.",
-    `Golf aracı ve benzeri açık buggy araçlar fabrikadan çoğu zaman üstü açık çıkar. Branda, kabini yağmura ve güneşe karşı kapatan ölçü işidir. Yanlarda şeffaf pencere bırakılırsa sürücü görüşü kapanmaz. Kapı ve fermuar, inip binmeyi güçleştirmeden çözülür.
+    "Antalya Golf Aracı Brandası",
+    "Antalya’da golf aracı ve buggy brandası, açık kabini yağmur ve güneşe karşı kapatır. Kalıp araç üzerinden çıkarılır.",
+    `Antalya’da golf aracı ve benzeri açık buggy araçlar fabrikadan çoğu zaman üstü açık çıkar. Branda, kabini yağmura ve güneşe karşı kapatan ölçü işidir. Yanlarda şeffaf pencere bırakılırsa sürücü görüşü kapanmaz. Kapı ve fermuar, inip binmeyi güçleştirmeden çözülür.
 
 Her şasi aynı değildir. Direksiyon, bagaj ve koltuk sırası brandanın kesimini değiştirir.
 
@@ -415,9 +415,9 @@ Keşif, araç düz bir zemindeyken yapılır. Tente değil, araca giydirilen bir
     "motokurye-sepet-brandasi",
     "Motokurye sepet brandası",
     "Motokurye sepet brandası, kurye kutusunu yağmur ve tozdan kapatan, kutuya göre dikilen bir örtüdür.",
-    "Motokurye Sepet Brandası",
-    "Motokurye sepet brandası kurye kutusunu yağmura karşı kapatır. Kapak, fermuar ve reflektör kutu ölçüsüne göre dikilir.",
-    `Motokurye sepet brandası, arkadaki taşıma kutusunun kapağıdır. Amaç kutunun içindeki paketi yağmurdan ve yoldaki tozdan korumaktır. Kutu eğik, bombeli veya düz kapaklı olabilir. Branda bu forma oturur; rüzgarda şişip balans bozmaz.
+    "Antalya Motokurye Sepet Brandası",
+    "Antalya’da motokurye sepet brandası, kurye kutusunu yağmura karşı kapatır. Kapak ve fermuar kutu ölçüsüne göre dikilir.",
+    `Antalya’da motokurye sepet brandası, arkadaki taşıma kutusunun kapağıdır. Amaç kutunun içindeki paketi yağmurdan ve yoldaki tozdan korumaktır. Kutu eğik, bombeli veya düz kapaklı olabilir. Branda bu forma oturur; rüzgarda şişip balans bozmaz.
 
 Genel bir motor brandası ile sepet kapağı aynı iş değildir. Sepet kapağı kutunun ağzına kilitlenir, sürüşte açılmaz.
 
@@ -443,9 +443,9 @@ Bir kutu örneği veya motorun getirilmesi, kalıbı netleştirir. Filoda aynı 
     "kamuflaj-branda",
     "Kamuflaj branda",
     "Kamuflaj branda, arazi renginde dokunan örtüdür. Ekipman, römork ve saha malzemesini hem hava şartından hem de uzaktan bakıştan gizler.",
-    "Kamuflaj Branda",
-    "Kamuflaj branda arazi renginde bir örtüdür. Ekipman, römork ve saha malzemesi için ölçüye göre kesilir ve kuşgözüyle sabitlenir.",
-    `Kamuflaj branda, deseni araziye yakın bir örtüdür. İşlevi iki yönlüdür: altındaki malzemeyi yağmur ve güneşten korur, uzaktan bakıldığında zeminden daha az ayrılır. Avcılık, kırsal depolama ve saha ekipmanı bunun tipik kullanımlarıdır.
+    "Antalya Kamuflaj Branda",
+    "Antalya’da kamuflaj branda, arazi renginde bir örtüdür. Ekipman ve saha malzemesi için ölçüye göre kesilir.",
+    `Antalya’da kamuflaj branda, deseni araziye yakın bir örtüdür. İşlevi iki yönlüdür: altındaki malzemeyi yağmur ve güneşten korur, uzaktan bakıldığında zeminden daha az ayrılır. Avcılık, kırsal depolama ve saha ekipmanı bunun tipik kullanımlarıdır.
 
 Desen tek başına yetmez. Branda inceyse rüzgarda yırtılır, kuşgözü seyrekse bağ yerinden sökülür. Kalınlık ve kenar güçlendirmesi kullanım süresine göre seçilir.
 
@@ -471,9 +471,9 @@ Desen tek başına yetmez. Branda inceyse rüzgarda yırtılır, kuşgözü seyr
     "isci-cadiri",
     "İşçi çadırı",
     "İşçi çadırı, şantiyede yatma, soyunma veya kısa süreli barınma için kurulan taşınabilir çadırdır.",
-    "İşçi Çadırı",
-    "İşçi çadırı şantiye ve saha işlerinde barınma ve soyunma için kurulur. Kişi sayısı, zemin ve rüzgar yerinde değerlendirilir.",
-    `İşçi çadırı, şantiyede veya geçici bir sahada kurulan barınma ve soyunma çadırıdır. Kalıcı bir yapı değildir. İskelet sökülüp başka noktaya taşınabilir. İç yükseklik, ranza veya soyunma sırası için yeterince bırakılır; kapı ve havalandırma penceresi içeriyi kullanılabilir tutar.
+    "Antalya İşçi Çadırı",
+    "Antalya’da işçi çadırı, şantiye ve saha işlerinde barınma ve soyunma için kurulur. Kişi sayısı ve zemin yerinde değerlendirilir.",
+    `Antalya’da işçi çadırı, şantiyede veya geçici bir sahada kurulan barınma ve soyunma çadırıdır. Kalıcı bir yapı değildir. İskelet sökülüp başka noktaya taşınabilir. İç yükseklik, ranza veya soyunma sırası için yeterince bırakılır; kapı ve havalandırma penceresi içeriyi kullanılabilir tutar.
 
 Kaç kişinin kalacağı, çadırın enini ve kapı sayısını belirler. Zeminin çamur olduğu şantiyede taban brandası ayrıca düşünülür.
 
@@ -561,7 +561,7 @@ Keşif için yazmanız yeterli. Etkinliğin tarihi, alanın kabaca büyüklüğ�
     cover_url: "",
     location: "Antalya",
     year: "2026",
-    seo_title: "COP31 Antalya Uygulaması",
+    seo_title: "COP31 Antalya Tente Uygulaması",
     seo_description:
       "Pusula Tente, Antalya’daki COP31 iklim zirvesi alanında branda ve tente uygulaması yaptı. Keşif ve benzer etkinlik işleri için iletişime geçebilirsiniz.",
     sort_order: 0,

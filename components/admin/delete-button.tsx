@@ -15,7 +15,7 @@ export function DeleteButton({
       }}
     >
       <input type="hidden" name="id" value={id} />
-      <button type="submit" className="text-sm text-red-800">
+      <button type="submit" className="min-h-10 px-3 text-sm text-[#3d4b5e]">
         Sil
       </button>
     </form>

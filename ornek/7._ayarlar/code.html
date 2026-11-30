@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayarlar — Pusula Tente</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142033',
+        'on-primary': '#faf7f2',
+        'brass': '#8a5a32',
+        'on-brass': '#faf7f2',
+        'brass-tint': '#f5ebe0',
+        'on-brass-tint': '#673d17',
+        'surface': '#f3eee6',
+        'on-surface': '#142033',
+        'surface-card': '#faf7f2',
+        'on-surface-card': '#142033',
+        'surface-well': '#ebe4d8',
+        'on-surface-well': '#142033',
+        'on-surface-muted': '#3d4b5e',
+        'outline': '#d6cec1',
+        'outline-subtle': '#e5dfd4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'row-min': '56px',
+      },
+      fontFamily: {
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'screen-push': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'screen-push': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'screen-push': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Pushed Screen Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-subtle px-lg h-14 flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <a href="../ozet/Ozet.html" aria-label="Geri" class="w-9 h-9 -ml-sm rounded-full text-on-surface inline-flex items-center justify-center hover:bg-surface-well">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+        </a>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ayarlar</h1>
+      </div>
+      <a href="#site" class="min-h-[36px] px-md rounded-full border border-outline bg-surface-card text-on-surface inline-flex items-center gap-xs hover:bg-surface-well">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Siteyi aç</span>
+      </a>
+    </header>
+
+    <!-- Main Grouped Cards -->
+    <main class="flex-1 px-lg pt-lg pb-xl flex flex-col gap-xl">
+
+      <!-- Firma -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline-subtle p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Firma</h2>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Firma adı</span>
+          <input type="text" value="Pusula Tente" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kısa tanım</span>
+          <input type="text" value="Antalya’da özel ölçü tente, branda ve gölgelik atölyesi." class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+        <div class="flex items-center justify-between pt-xs">
+          <div class="flex items-center gap-md">
+            <div class="w-12 h-12 rounded-md bg-surface-well border border-outline-subtle flex items-center justify-center">
+              <svg class="w-6 h-6 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon>
+              </svg>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Logo</span>
+          </div>
+          <button type="button" class="min-h-[40px] px-md rounded-md bg-surface-well text-on-surface font-body text-body-sm font-medium hover:opacity-90">Değiştir</button>
+        </div>
+      </section>
+
+      <!-- İletişim -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline-subtle p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">İletişim</h2>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Telefon</span>
+          <input type="tel" value="0537 477 89 33" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface tabular-nums focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">WhatsApp</span>
+          <input type="tel" value="0537 477 89 33" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface tabular-nums focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Adres</span>
+          <textarea rows="3" class="w-full px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">Kızılarık, Köroğlu Blv. Çil Apt No.53/A, 07100 Muratpaşa/Antalya</textarea>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Harita bağlantısı</span>
+          <input type="url" value="https://maps.google.com/?q=Pusula+Tente+Antalya" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-mono text-mono-sm text-on-surface focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Instagram</span>
+          <input type="text" value="@pusulatente" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Facebook</span>
+          <input type="text" value="pusulatenteantalya" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+      </section>
+
+      <!-- Ana sayfa -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline-subtle p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ana sayfa</h2>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Başlık</span>
+          <input type="text" value="Mekânınıza göre tente" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface focus:border-brass focus:ring-0 focus:outline-none">
+        </label>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kapak görseli</span>
+          <div class="rounded-md overflow-hidden bg-surface-well aspect-[16/9]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUcRgBp3S1jvgLMB8WTsB4GRrvQF5NuusBkCPmi61GqITlKv3QMd-7Fxveaf3Jh7Pmlnpv16f9eIpDL1wZcNlfssXiRKgVajrWooSPzozPULFCP6TJ6dM61hF85IrOJgrmcXzEHrsbh6pHmaRBXwt-TqOgS95ua8KjdRBhf9ktnUto-mzMUZN2QqkH590oPIdW-5_RftMdJCfVj2ymbFNaJLA_8tAuVutRqEA63BoHkxg6sA" alt="Ana sayfa kapak görseli" class="w-full h-full object-cover">
+          </div>
+          <button type="button" class="mt-xs min-h-[44px] w-full rounded-md bg-surface-well text-on-surface font-body text-body-sm font-medium hover:opacity-90">Görseli değiştir</button>
+        </div>
+      </section>
+
+      <!-- Hakkımızda -->
+      <section id="hakkimizda" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border-2 border-brass p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Hakkımızda</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-brass">Eksik</span>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Atölye hikâyesi</span>
+          <textarea rows="5" placeholder="Atölyenizden, tecrübenizden ve çalışma şeklinizden kısaca bahsedin..." class="w-full px-md py-sm rounded-md bg-surface-well border border-outline-subtle font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-brass focus:ring-0 focus:outline-none"></textarea>
+        </label>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Save -->
+    <div class="sticky bottom-0 z-30 bg-surface-card border-t border-outline-subtle px-lg pt-md pb-lg">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-row-min px-xl py-md rounded-lg bg-primary text-on-primary inline-flex items-center justify-center transition-colors duration-tap-feedback ease-tap-feedback hover:opacity-90 active:scale-[0.99]">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Kaydet</span>
+      </button>
+      <div class="mt-md flex justify-center">
+        <div class="w-32 h-1 rounded-full bg-primary opacity-20"></div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

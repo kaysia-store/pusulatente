@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ReferenceForm } from "@/components/admin/reference-form";
+import { AdminBack } from "@/components/admin/ui";
 import { getReferenceById } from "@/lib/data";
 
 export default async function ReferansDuzenlePage({
@@ -12,8 +13,8 @@ export default async function ReferansDuzenlePage({
   if (!reference) notFound();
 
   return (
-    <div>
-      <h1 className="mb-8 font-serif text-4xl">Referansı düzenle</h1>
+    <div className="grid gap-4">
+      <AdminBack href="/admin/referanslar" title="Referans düzenle" />
       <ReferenceForm reference={reference} />
     </div>
   );

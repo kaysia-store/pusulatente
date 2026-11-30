@@ -13,15 +13,18 @@ export function businessJsonLd(settings: SiteSettings) {
   if (settings.phone) data.telephone = settings.phone;
   if (settings.email) data.email = settings.email;
   if (settings.logo_url) data.image = settings.logo_url;
-  if (settings.city) data.areaServed = settings.city;
+  data.areaServed = { "@type": "City", name: "Antalya" };
 
   if (settings.address || settings.city) {
+    const postal = settings.city.match(/\b\d{5}\b/)?.[0];
     const address: Record<string, string> = {
       "@type": "PostalAddress",
+      addressLocality: /Muratpaşa/i.test(settings.city) ? "Muratpaşa" : "Antalya",
+      addressRegion: "Antalya",
       addressCountry: "TR",
     };
     if (settings.address) address.streetAddress = settings.address;
-    if (settings.city) address.addressLocality = settings.city;
+    if (postal) address.postalCode = postal;
     data.address = address;
   }
 
@@ -44,7 +47,7 @@ export function serviceJsonLd(service: Service, settings: SiteSettings) {
       name: settings.company_name,
       url: siteUrl(),
     },
-    areaServed: settings.city || undefined,
+    areaServed: { "@type": "City", name: "Antalya" },
   };
 }
 

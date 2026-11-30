@@ -5,8 +5,8 @@ import { listServices } from "@/lib/data";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMeta(
-  "Hizmetler",
-  "Tente ve gölgelendirme hizmetleri. Her sistemin kendi sayfası vardır.",
+  "Antalya Tente Sistemleri",
+  "Antalya’da mafsallı tente, körüklü tente, sabit tente, branda ve gölgelendirme. Her sistemin kendi sayfası vardır.",
   "/hizmetler",
 );
 
@@ -17,8 +17,8 @@ export default async function HizmetlerPage() {
     <>
       <PageHero
         kicker="Hizmetler"
-        title="Tente sistemleri"
-        text="Her iş tipi kendi sayfasında anlatılır. Liste, yapılan işlere göre genişler."
+        title="Antalya tente sistemleri"
+        text="Mafsallı tente, körüklü tente, branda ve diğer sistemler. Her birinin kendi sayfası vardır."
       />
       <div className="mx-auto max-w-6xl px-5 py-14">
         {items.length > 0 ? (

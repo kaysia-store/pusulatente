@@ -5,8 +5,8 @@ import { listProjects } from "@/lib/data";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMeta(
-  "İşler",
-  "Pusula Tente tarafından tamamlanan tente uygulamaları.",
+  "Antalya Tente Uygulamaları",
+  "Antalya’da tamamlanan tente ve branda uygulamaları. Yerinde kurulan işlerin kısa notları.",
   "/isler",
 );
 
@@ -17,8 +17,8 @@ export default async function IslerPage() {
     <>
       <PageHero
         kicker="İşler"
-        title="Tamamlanan uygulamalar"
-        text="Yerinde kurulan tente işlerinin fotoğrafları ve kısa notları."
+        title="Antalya tente uygulamaları"
+        text="Yerinde kurulan tente ve branda işlerinin fotoğrafları ve kısa notları."
       />
       <div className="mx-auto max-w-6xl px-5 py-14">
         {items.length > 0 ? (

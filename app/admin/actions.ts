@@ -10,7 +10,7 @@ import type { ActionState } from "@/lib/types";
 
 async function mustUser() {
   const supabase = await createClient();
-  if (!supabase) redirect("/admin/giris");
+  if (!supabase) redirect("/admin?kayit=yok");
   const {
     data: { user },
   } = await supabase.auth.getUser();

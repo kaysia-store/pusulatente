@@ -55,6 +55,12 @@
     background: #24364d;
   }
 
+  .site .btn,
+  .site .btn-line {
+    border-radius: 9999px;
+    padding-inline: 1.25rem;
+  }
+
   .btn-line {
     display: inline-flex;
     align-items: center;
@@ -149,4 +155,38 @@
   .logo-track li[data-clone="true"] {
     display: none;
   }
+
+  .compass-live {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.admin-app {
+  font-family: var(--font-admin-body), sans-serif;
+  background: #f3eee6;
+  color: #142033;
+}
+
+.admin-app .font-title {
+  font-family: var(--font-admin-title), sans-serif;
+}
+
+.admin-app .font-path {
+  font-family: var(--font-admin-mono), ui-monospace, monospace;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
 }

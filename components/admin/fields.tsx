@@ -29,10 +29,12 @@ export function ImageField({
   name,
   label,
   defaultUrl = "",
+  wide = false,
 }: {
   name: string;
   label: string;
   defaultUrl?: string;
+  wide?: boolean;
 }) {
   const [url, setUrl] = useState(defaultUrl);
   const [error, setError] = useState("");
@@ -53,24 +55,34 @@ export function ImageField({
 
   return (
     <div className="grid gap-2">
-      <span className="text-sm text-ink-soft">{label}</span>
+      <span className="text-[13px] text-[#3d4b5e]">{label}</span>
       <input type="hidden" name={name} value={url} />
-      {url && (
-        <img src={url} alt="" className="aspect-[4/3] w-full border border-line object-cover" />
+      {url ? (
+        <img
+          src={url}
+          alt=""
+          className={`w-full rounded-xl bg-[#ebe4d8] object-cover ${wide ? "aspect-video" : "aspect-[4/3] max-h-40 object-contain"}`}
+        />
+      ) : (
+        <div className={`grid place-items-center rounded-xl bg-[#ebe4d8] text-[13px] text-[#3d4b5e] ${wide ? "aspect-video" : "h-28"}`}>
+          Fotoğraf eklenecek
+        </div>
       )}
-      <input
-        type="file"
-        accept="image/*"
-        className="text-sm"
-        disabled={busy}
-        onChange={(event) => onFile(event.target.files?.[0])}
-      />
+      <label className="flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-[#ebe4d8] text-sm font-medium">
+        {busy ? "Yükleniyor…" : "Fotoğrafı değiştir"}
+        <input
+          type="file"
+          accept="image/*"
+          className="sr-only"
+          disabled={busy}
+          onChange={(event) => onFile(event.target.files?.[0])}
+        />
+      </label>
       {url && (
-        <button type="button" className="text-left text-sm text-ink-soft" onClick={() => setUrl("")}>
+        <button type="button" className="text-left text-sm text-[#3d4b5e]" onClick={() => setUrl("")}>
           Görseli kaldır
         </button>
       )}
-      {busy && <p className="text-sm text-ink-soft">Yükleniyor…</p>}
       {error && <p className="text-sm text-red-800">{error}</p>}
     </div>
   );
@@ -100,16 +112,15 @@ export function GalleryField({ initial }: { initial: { url: string; alt: string 
 
   return (
     <div className="grid gap-3">
-      <span className="text-sm text-ink-soft">Galeri</span>
       <input type="hidden" name="gallery" value={JSON.stringify(items)} />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-4 lg:overflow-visible">
         {items.map((item, index) => (
-          <div key={`${item.url}-${index}`} className="grid gap-2 border border-line p-2">
-            <img src={item.url} alt="" className="aspect-[4/3] w-full object-cover" />
+          <div key={`${item.url}-${index}`} className="w-28 shrink-0 lg:w-auto">
+            <img src={item.url} alt="" className="aspect-square w-full rounded-xl object-cover" />
             <input
-              className="field"
+              className="mt-2 w-full rounded-lg border border-[#e5dfd4] bg-[#ebe4d8] px-2 py-1 text-xs"
               value={item.alt}
-              placeholder="Görsel açıklaması"
+              placeholder="Açıklama"
               onChange={(event) => {
                 const alt = event.target.value;
                 setItems((current) =>
@@ -121,23 +132,25 @@ export function GalleryField({ initial }: { initial: { url: string; alt: string 
             />
             <button
               type="button"
-              className="text-left text-sm text-ink-soft"
+              className="mt-1 text-xs text-[#3d4b5e]"
               onClick={() => setItems((current) => current.filter((_, imageIndex) => imageIndex !== index))}
             >
               Kaldır
             </button>
           </div>
         ))}
+        <label className="grid h-28 w-28 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-dashed border-[#d6cec1] bg-[#ebe4d8] text-sm text-[#3d4b5e] lg:h-auto lg:w-auto lg:aspect-square">
+          {busy ? "…" : "Ekle"}
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            className="sr-only"
+            disabled={busy}
+            onChange={(event) => onFiles(event.target.files)}
+          />
+        </label>
       </div>
-      <input
-        type="file"
-        accept="image/*"
-        multiple
-        className="text-sm"
-        disabled={busy}
-        onChange={(event) => onFiles(event.target.files)}
-      />
-      {busy && <p className="text-sm text-ink-soft">Yükleniyor…</p>}
       {error && <p className="text-sm text-red-800">{error}</p>}
     </div>
   );
