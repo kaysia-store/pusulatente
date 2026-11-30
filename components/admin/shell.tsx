@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { signOut } from "@/app/admin/actions";
 import { LiveCompass } from "@/components/live-compass";
 import { Icon } from "@/components/admin/icon";
+import { InstallButton } from "@/components/admin/install-button";
 
 const tabs = [
   { href: "/admin", label: "Özet", icon: "dashboard", exact: true },
@@ -64,10 +65,13 @@ export function AdminShell({
             </Link>
           </nav>
           <div className="mt-auto grid gap-2 px-2 pt-6">
-            <a href="/" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm">
-              <Icon name="open_in_new" className="text-[18px]" />
-              Siteyi aç
-            </a>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <a href="/" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm">
+                <Icon name="open_in_new" className="text-[18px]" />
+                Siteyi aç
+              </a>
+              <InstallButton />
+            </div>
             {!preview && (
               <form action={signOut}>
                 <button type="submit" className="text-sm text-[#3d4b5e]">
@@ -103,6 +107,7 @@ export function AdminShell({
                 <Icon name="open_in_new" className="text-[16px]" />
                 Siteyi aç
               </a>
+              <InstallButton compact />
             </div>
           </header>
 

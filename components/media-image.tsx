@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 export function MediaImage({
   src,
   alt,
@@ -13,20 +11,13 @@ export function MediaImage({
   priority?: boolean;
   className?: string;
 }) {
-  const remote = src.includes(".supabase.co/storage/v1/object/public/");
-
-  if (!remote) {
-    return <img src={src} alt={alt} className={`absolute inset-0 h-full w-full ${className}`} />;
-  }
-
   return (
-    <Image
+    <img
       src={src}
       alt={alt}
-      fill
       sizes={sizes}
-      priority={priority}
-      className={className}
+      fetchPriority={priority ? "high" : undefined}
+      className={`absolute inset-0 h-full w-full ${className}`}
     />
   );
 }

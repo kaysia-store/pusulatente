@@ -97,6 +97,14 @@ export function whatsappHref(phone: string, topic?: string) {
 export function cleanUrl(value: string) {
   const trimmed = value.trim();
   if (!trimmed) return "";
+  if (
+    trimmed.startsWith("/") &&
+    !trimmed.startsWith("//") &&
+    !trimmed.includes("\\") &&
+    !trimmed.includes("..")
+  ) {
+    return trimmed;
+  }
   try {
     const url = new URL(trimmed);
     if (url.protocol === "https:" || url.protocol === "http:") return url.toString();
