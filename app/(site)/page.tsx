@@ -72,7 +72,11 @@ export default async function HomePage() {
 
       {featured && (
         <section className="border-b border-line bg-sand">
-          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-20">
+          <div
+            className={`mx-auto max-w-6xl px-5 py-14 md:py-20 ${
+              featured.cover_url ? "grid items-center gap-8 md:grid-cols-[1.2fr_0.8fr]" : ""
+            }`}
+          >
             <div>
               <p className="text-xs tracking-[0.22em] text-brass uppercase">Öne çıkan iş</p>
               <h2 className="mt-3 font-serif text-4xl leading-tight md:text-6xl">{featured.title}</h2>
@@ -89,11 +93,7 @@ export default async function HomePage() {
                   sizes="(min-width: 768px) 40vw, 100vw"
                 />
               </div>
-            ) : (
-              <p className="text-sm leading-7 text-ink-soft">
-                {featured.location} · {featured.year}. Uygulama fotoğrafları eklenecek.
-              </p>
-            )}
+            ) : null}
           </div>
         </section>
       )}
@@ -115,7 +115,22 @@ export default async function HomePage() {
 
       <section className="border-y border-line bg-sand">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: "/hizmetler/mafsalli-tente", label: "Teras ve balkon", detail: "Mafsallı tente" },
+              { href: "/hizmetler/kafe-restoran-tente", label: "Kafe", detail: "Kafe ve restoran tente" },
+              { href: "/hizmetler/kamyonet-brandasi", label: "Araç", detail: "Kamyonet brandası" },
+              { href: "/hizmetler/tekne-brandasi", label: "Deniz", detail: "Tekne brandası" },
+            ].map((place) => (
+              <li key={place.href}>
+                <Link href={place.href} className="block rounded-full border border-line bg-paper px-5 py-4">
+                  <span className="block font-serif text-2xl">{place.label}</span>
+                  <span className="mt-1 block text-sm text-ink-soft">{place.detail}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-serif text-4xl">Antalya tente sistemleri</h2>
             <Link href="/hizmetler" className="text-sm">
               Tüm hizmetler

@@ -58,7 +58,14 @@ export default async function HizmetPage({ params }: { params: Promise<{ slug: s
         <span aria-hidden="true"> / </span>
         <span>{service.title}</span>
       </nav>
-      <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-tight md:text-6xl">{service.title}</h1>
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <h1 className="max-w-3xl font-serif text-4xl leading-tight md:text-6xl">{service.title}</h1>
+        {whatsapp && (
+          <a href={whatsapp} className="btn shrink-0" target="_blank" rel="noopener noreferrer">
+            Bu sistem için keşif iste
+          </a>
+        )}
+      </div>
       {service.excerpt && (
         <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-soft">{service.excerpt}</p>
       )}

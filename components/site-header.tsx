@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CompassMark } from "@/components/compass-mark";
 import { LiveCompass } from "@/components/live-compass";
@@ -17,12 +18,30 @@ export function SiteHeader({
   whatsappHref: string;
 }) {
   const pathname = usePathname();
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex flex-col items-center gap-2 px-3 pt-3">
-      <div className="pointer-events-auto flex h-16 w-full max-w-6xl items-center gap-2 rounded-full border border-line/80 bg-paper/80 px-3 shadow-[0_10px_30px_rgba(20,32,51,0.08)] backdrop-blur-md md:h-20 md:gap-4 md:px-4">
+    <header
+      className={`pointer-events-none fixed inset-x-0 top-0 z-40 flex flex-col items-center px-3 pt-3 transition-[gap] duration-300 motion-reduce:transition-none ${compact ? "gap-0" : "gap-2"}`}
+    >
+      <div
+        className={`pointer-events-auto flex w-full max-w-6xl items-center gap-2 rounded-full border border-line/80 bg-paper/80 px-3 shadow-[0_10px_30px_rgba(20,32,51,0.08)] backdrop-blur-md transition-[height] duration-300 motion-reduce:transition-none md:gap-4 md:px-4 ${compact ? "h-12 md:h-14" : "h-16 md:h-20"}`}
+      >
         <Link href="/" aria-label={name} className="flex shrink-0 items-center">
-          <LiveCompass className={logoUrl ? "relative h-12 w-12 md:h-[3.75rem] md:w-[3.75rem]" : ""}>
+          <LiveCompass
+            className={
+              logoUrl
+                ? `relative transition-[width,height] duration-300 motion-reduce:transition-none ${compact ? "h-9 w-9 md:h-10 md:w-10" : "h-12 w-12 md:h-[3.75rem] md:w-[3.75rem]"}`
+                : ""
+            }
+          >
             {logoUrl ? (
               <MediaImage src={logoUrl} alt="" sizes="60px" className="object-contain" />
             ) : (
@@ -59,7 +78,9 @@ export function SiteHeader({
       </div>
       <Link
         href="/"
-        className="pointer-events-auto w-fit rounded-full border border-line/80 bg-paper/80 px-4 py-1.5 font-serif text-lg leading-none shadow-[0_10px_30px_rgba(20,32,51,0.08)] backdrop-blur-md md:text-[1.35rem]"
+        tabIndex={compact ? -1 : 0}
+        aria-hidden={compact}
+        className={`pointer-events-auto w-fit overflow-hidden rounded-full border border-line/80 bg-paper/80 px-4 font-serif text-lg leading-none shadow-[0_10px_30px_rgba(20,32,51,0.08)] backdrop-blur-md transition-all duration-300 motion-reduce:transition-none md:text-[1.35rem] ${compact ? "max-h-0 border-transparent py-0 opacity-0" : "max-h-14 py-1.5 opacity-100"}`}
       >
         {name}
       </Link>
