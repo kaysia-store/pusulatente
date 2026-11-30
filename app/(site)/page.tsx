@@ -12,7 +12,7 @@ import {
   listSlides,
 } from "@/lib/data";
 import { businessJsonLd } from "@/lib/seo";
-import { steps, telHref, whatsappHref } from "@/lib/site";
+import { steps, whatsappHref } from "@/lib/site";
 
 export default async function HomePage() {
   const settings = await getSettings();
@@ -23,8 +23,6 @@ export default async function HomePage() {
   const { items: references } = await listReferences(true);
   const { items: slides } = await listSlides(true);
   const whatsapp = whatsappHref(settings.whatsapp);
-  const phone = telHref(settings.phone);
-  const place = [settings.address, settings.city].filter(Boolean).join(", ");
 
   return (
     <>
@@ -38,7 +36,7 @@ export default async function HomePage() {
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/40 md:bg-gradient-to-r md:from-ink/70 md:via-ink/25 md:to-transparent" />
-        <div className="relative z-10 mx-auto grid min-h-svh max-w-6xl items-center gap-10 px-5 pt-40 pb-16 md:grid-cols-[1.15fr_0.85fr] md:pt-44">
+        <div className="relative z-10 mx-auto flex min-h-svh max-w-6xl items-center px-5 pt-40 pb-16 md:pt-44">
           <div className="[text-shadow:0_2px_18px_rgba(20,32,51,0.45)]">
             <p className="text-xs tracking-[0.28em] text-brass-soft uppercase">{settings.tagline}</p>
             <h1 className="mt-4 max-w-xl font-serif text-5xl leading-[1.02] md:text-7xl">
@@ -55,17 +53,6 @@ export default async function HomePage() {
                 </a>
               )}
             </div>
-          </div>
-          <div className="flex justify-center">
-            <span className="relative h-44 w-44 drop-shadow-[0_16px_28px_rgba(20,32,51,0.4)] md:h-72 md:w-72">
-              <MediaImage
-                src={settings.logo_url}
-                alt={settings.company_name}
-                sizes="(min-width: 768px) 288px, 176px"
-                className="object-contain"
-                priority
-              />
-            </span>
           </div>
         </div>
       </section>
@@ -100,6 +87,52 @@ export default async function HomePage() {
 
       <LogoMarquee items={references} />
 
+      <section className="border-b border-line bg-sand">
+        <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: "/hizmetler/mafsalli-tente", label: "Teras ve balkon", detail: "Mafsallı tente" },
+              { href: "/hizmetler/kafe-restoran-tente", label: "Kafe", detail: "Kafe ve restoran tente" },
+            ].map((place) => (
+              <li key={place.href}>
+                <Link href={place.href} className="block h-full rounded-full border border-line bg-paper px-5 py-4">
+                  <span className="block font-serif text-2xl">{place.label}</span>
+                  <span className="mt-1 block text-sm text-ink-soft">{place.detail}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <details className="h-full rounded-full border border-line bg-paper px-5 py-4 open:rounded-3xl">
+                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <span className="block font-serif text-2xl">Araç</span>
+                  <span className="mt-1 block text-sm text-ink-soft">Dört ayrı iş</span>
+                </summary>
+                <ul className="mt-4 grid gap-2">
+                  {[
+                    { href: "/hizmetler/kamyonet-brandasi", label: "Kamyonet brandası" },
+                    { href: "/hizmetler/golf-araci-buggy-brandasi", label: "Golf aracı ve buggy brandası" },
+                    { href: "/hizmetler/motokurye-sepet-brandasi", label: "Motokurye sepet brandası" },
+                    { href: "/hizmetler/otopark-brandasi", label: "Otopark brandası" },
+                  ].map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className="block text-sm leading-6">
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+            <li>
+              <Link href="/hizmetler/tekne-brandasi" className="block h-full rounded-full border border-line bg-paper px-5 py-4">
+                <span className="block font-serif text-2xl">Deniz</span>
+                <span className="mt-1 block text-sm text-ink-soft">Tekne brandası</span>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <h2 className="font-serif text-4xl">Nasıl ilerler</h2>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -115,22 +148,7 @@ export default async function HomePage() {
 
       <section className="border-y border-line bg-sand">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { href: "/hizmetler/mafsalli-tente", label: "Teras ve balkon", detail: "Mafsallı tente" },
-              { href: "/hizmetler/kafe-restoran-tente", label: "Kafe", detail: "Kafe ve restoran tente" },
-              { href: "/hizmetler/kamyonet-brandasi", label: "Araç", detail: "Kamyonet brandası" },
-              { href: "/hizmetler/tekne-brandasi", label: "Deniz", detail: "Tekne brandası" },
-            ].map((place) => (
-              <li key={place.href}>
-                <Link href={place.href} className="block rounded-full border border-line bg-paper px-5 py-4">
-                  <span className="block font-serif text-2xl">{place.label}</span>
-                  <span className="mt-1 block text-sm text-ink-soft">{place.detail}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-serif text-4xl">Antalya tente sistemleri</h2>
             <Link href="/hizmetler" className="text-sm">
               Tüm hizmetler
@@ -193,22 +211,6 @@ export default async function HomePage() {
             <p className="mt-4 max-w-lg text-sand/75">
               Antalya’da ölçü ve tente sistemini yerinde netleştiririz.
             </p>
-            <div className="mt-6 grid gap-3 text-sm">
-              {phone && (
-                <p>
-                  <span className="block text-sand/60">Telefon</span>
-                  <a href={phone} className="text-lg">
-                    {settings.phone}
-                  </a>
-                </p>
-              )}
-              {place && (
-                <p>
-                  <span className="block text-sand/60">Adres</span>
-                  <span className="text-lg">{place}</span>
-                </p>
-              )}
-            </div>
           </div>
           {whatsapp ? (
             <a href={whatsapp} className="btn bg-sand text-ink hover:bg-white" target="_blank" rel="noopener noreferrer">

@@ -2,14 +2,22 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ScrollTopButton } from "@/components/scroll-top-button";
 import { WhatsAppButton } from "@/components/whatsapp-button";
-import { getSettings } from "@/lib/data";
+import { getSettings, listProjects, listServices } from "@/lib/data";
 import { whatsappHref } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, services, projects] = await Promise.all([
+    getSettings(),
+    listServices(true),
+    listProjects(true),
+  ]);
   const whatsapp = whatsappHref(settings.whatsapp);
+  const topics = [
+    ...services.items.map((item) => ({ path: `/hizmetler/${item.slug}`, title: item.title })),
+    ...projects.items.map((item) => ({ path: `/isler/${item.slug}`, title: item.title })),
+  ];
 
   return (
     <div className="site">
@@ -34,7 +42,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         mapsUrl={settings.maps_url}
       />
       <ScrollTopButton />
-      {whatsapp && <WhatsAppButton href={whatsapp} />}
+      {whatsapp && <WhatsAppButton phone={settings.whatsapp} topics={topics} />}
     </div>
   );
 }

@@ -1,10 +1,26 @@
-export function WhatsAppButton({ href }: { href: string }) {
+"use client";
+
+import { usePathname } from "next/navigation";
+import { whatsappHref } from "@/lib/site";
+
+export function WhatsAppButton({
+  phone,
+  topics,
+}: {
+  phone: string;
+  topics: { path: string; title: string }[];
+}) {
+  const pathname = usePathname();
+  const topic = topics.find((item) => item.path === pathname)?.title;
+  const href = whatsappHref(phone, topic);
+  if (!href) return null;
+
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="WhatsApp ile Merhaba Pusula Tente yazın"
+      aria-label={topic ? `WhatsApp ile ${topic} için yazın` : "WhatsApp ile Merhaba Pusula Tente yazın"}
       className="fixed right-4 bottom-4 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg"
     >
       <svg viewBox="0 0 24 24" className="h-7 w-7 fill-current" aria-hidden="true">
