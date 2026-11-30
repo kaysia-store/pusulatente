@@ -14,7 +14,7 @@ export const fallbackSettings: SiteSettings = {
   hero_title: "Antalya’da mekânınıza göre tente",
   hero_text:
     "Muratpaşa’daki atölyemizden keşif, imalat ve montaj. Hangi tente sistemini kuracağımıza yerinde birlikte karar veririz.",
-  hero_image_url: "",
+  hero_image_url: "/images/hero-antalya.jpg",
   seo_title: "Antalya Tente | Pusula Tente",
   seo_description:
     "Antalya’da ölçüye göre tente, branda ve gölgelendirme. Keşif, imalat ve montaj Muratpaşa’dan yapılır.",
@@ -71,6 +71,7 @@ export function displaySettings(settings: SiteSettings): SiteSettings {
     seo_title: settings.seo_title || fallbackSettings.seo_title,
     seo_description: settings.seo_description || fallbackSettings.seo_description,
     logo_url: settings.logo_url || fallbackSettings.logo_url,
+    hero_image_url: settings.hero_image_url || fallbackSettings.hero_image_url,
   };
 }
 
