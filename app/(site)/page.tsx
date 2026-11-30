@@ -29,23 +29,23 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={businessJsonLd(settings)} />
-      <section className="relative -mt-[4.75rem] overflow-hidden bg-ink text-sand md:-mt-[5.5rem]">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(215,184,153,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(215,184,153,0.16) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-          }}
+      <section className="relative -mt-[4.75rem] min-h-svh overflow-hidden text-sand md:-mt-[5.5rem]">
+        <MediaImage
+          src={settings.hero_image_url}
+          alt=""
+          sizes="100vw"
+          priority
+          className="object-cover object-center"
         />
-        <div className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-12 px-5 pt-28 pb-16 md:grid-cols-[1.15fr_0.85fr] md:pt-32">
-          <div>
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/40 md:bg-gradient-to-r md:from-ink/70 md:via-ink/25 md:to-transparent" />
+        <div className="relative z-10 mx-auto grid min-h-svh max-w-6xl items-center gap-10 px-5 pt-28 pb-16 md:grid-cols-[1.15fr_0.85fr] md:pt-32">
+          <div className="[text-shadow:0_2px_18px_rgba(20,32,51,0.45)]">
             <p className="text-xs tracking-[0.28em] text-brass-soft uppercase">{settings.tagline}</p>
             <h1 className="mt-4 max-w-xl font-serif text-5xl leading-[1.02] md:text-7xl">
               {settings.hero_title}
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-8 text-sand/80">{settings.hero_text}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="mt-6 max-w-lg text-lg leading-8 text-sand/90">{settings.hero_text}</p>
+            <div className="mt-8 flex flex-wrap gap-3 [text-shadow:none]">
               <Link href="/hizmetler" className="btn bg-sand text-ink hover:bg-white">
                 Hizmetler
               </Link>
@@ -56,34 +56,16 @@ export default async function HomePage() {
               )}
             </div>
           </div>
-          <div
-            className={`relative border border-brass-soft/40 ${
-              settings.hero_image_url
-                ? "aspect-[16/9] md:aspect-[4/5]"
-                : "aspect-square max-w-sm justify-self-center md:aspect-[4/5] md:max-w-none"
-            }`}
-          >
-            {settings.hero_image_url ? (
+          <div className="flex justify-center">
+            <span className="relative h-44 w-44 drop-shadow-[0_16px_28px_rgba(20,32,51,0.4)] md:h-72 md:w-72">
               <MediaImage
-                src={settings.hero_image_url}
-                alt={settings.hero_title}
-                sizes="(min-width: 768px) 40vw, 100vw"
+                src={settings.logo_url}
+                alt={settings.company_name}
+                sizes="(min-width: 768px) 288px, 176px"
+                className="object-contain"
                 priority
               />
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-6 p-8 text-center">
-                <span className="relative h-40 w-40 md:h-56 md:w-56">
-                  <MediaImage
-                    src={settings.logo_url}
-                    alt=""
-                    sizes="(min-width: 768px) 224px, 160px"
-                    className="object-contain"
-                    priority
-                  />
-                </span>
-                <p className="max-w-xs text-sm leading-6 text-sand/75">{settings.company_name}</p>
-              </div>
-            )}
+            </span>
           </div>
         </div>
       </section>
