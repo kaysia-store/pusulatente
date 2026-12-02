@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ScrollTopButton } from "@/components/scroll-top-button";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { ContactButton } from "@/components/contact-button";
 import { getSettings, listProjects, listServices } from "@/lib/data";
 import { whatsappHref } from "@/lib/site";
 
@@ -42,7 +42,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         mapsUrl={settings.maps_url}
       />
       <ScrollTopButton />
-      {whatsapp && <WhatsAppButton phone={settings.whatsapp} topics={topics} />}
+      <ContactButton phone={settings.phone} whatsapp={settings.whatsapp} topics={topics} />
     </div>
   );
 }

@@ -62,13 +62,13 @@ export function ScrollTopButton() {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
-      className={`fixed right-4 bottom-[5.25rem] z-30 inline-flex h-14 w-14 items-center justify-center ${visible ? "" : "pointer-events-none opacity-0"}`}
+      className={`fixed right-4 bottom-[5.25rem] z-30 inline-flex h-7 w-7 items-center justify-center ${visible ? "" : "pointer-events-none opacity-0"}`}
     >
       <img
         src="/images/yukari.png"
         alt=""
         style={{ transform: `rotate(${angle}deg)` }}
-        className="h-14 w-14 object-contain drop-shadow-lg transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+        className="h-7 w-7 object-contain drop-shadow-lg transition-transform duration-700 ease-in-out motion-reduce:transition-none"
       />
     </button>
   );
