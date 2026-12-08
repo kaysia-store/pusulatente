@@ -1,3 +1,4 @@
+import { isAllowedEmail } from "@/lib/admin-email";
 import { createClient } from "@/lib/supabase/server";
 import { seedProjects, seedReferences, seedServices } from "@/lib/seed";
 import { displaySettings, fallbackSettings } from "@/lib/site";
@@ -231,28 +232,102 @@ export async function listProjectImages(projectId: string) {
   return ((data ?? []) as Record<string, unknown>[]).map(asImage);
 }
 
+function referenceKey(name: string) {
+  return name.toLocaleLowerCase("tr").replace(/[\s.]+/g, "");
+}
+
+function sortReferences(items: ReferenceItem[]) {
+  return [...items].sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name, "tr"));
+}
+
 function publicReferences() {
-  return seedReferences
-    .filter((item) => item.published)
-    .sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name, "tr"));
+  return sortReferences(seedReferences.filter((item) => item.published));
+}
+
+function withSeedLogos(items: ReferenceItem[]) {
+  return items.map((item) => {
+    if (item.logo_url) return item;
+    const seed = seedReferences.find((entry) => referenceKey(entry.name) === referenceKey(item.name));
+    return seed?.logo_url ? { ...item, logo_url: seed.logo_url } : item;
+  });
+}
+
+function missingSeedReferences(
+  rows: { id: string; name: string }[],
+  publishedOnly: boolean,
+) {
+  const ids = new Set(rows.map((item) => item.id));
+  const names = new Set(rows.map((item) => referenceKey(item.name)));
+  return seedReferences.filter((item) => {
+    if (publishedOnly && !item.published) return false;
+    if (ids.has(item.id)) return false;
+    return !names.has(referenceKey(item.name));
+  });
 }
 
 export async function listReferences(publishedOnly: boolean) {
   const supabase = await db();
   if (!supabase) {
-    const items = publishedOnly
-      ? publicReferences()
-      : [...seedReferences].sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name, "tr"));
-    return { items, error: null as string | null };
+    const items = publishedOnly ? publicReferences() : sortReferences(seedReferences);
+    return { items: withSeedLogos(items), error: null as string | null };
   }
   let query = supabase.from("client_references").select("*").order("sort_order").order("name");
   if (publishedOnly) query = query.eq("published", true);
   const { data, error } = await query;
   const items = ((data ?? []) as Record<string, unknown>[]).map(asReference);
-  if (publishedOnly && (error || items.length === 0)) {
-    return { items: publicReferences(), error: null };
+  if (error && items.length === 0) return { items: withSeedLogos(publicReferences()), error: null };
+
+  let known = items.map((item) => ({ id: item.id, name: item.name }));
+  if (publishedOnly && !error) {
+    const named = await supabase.rpc("reference_names");
+    const source = named.error
+      ? (await supabase.from("client_references").select("id,name")).data
+      : named.data;
+    known = ((source ?? []) as Record<string, unknown>[]).map((row) => ({
+      id: str(row.id),
+      name: str(row.name),
+    }));
   }
-  return { items, error: error?.message ?? null };
+
+  return {
+    items: withSeedLogos(sortReferences([...items, ...missingSeedReferences(known, publishedOnly)])),
+    error: error?.message ?? null,
+  };
+}
+
+export async function ensureReferenceSeeds() {
+  const supabase = await db();
+  if (!supabase) return;
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user || !isAllowedEmail(user.email)) return;
+
+  const { data } = await supabase.from("client_references").select("id,name,logo_url");
+  const rows = ((data ?? []) as Record<string, unknown>[]).map((row) => ({
+    id: str(row.id),
+    name: str(row.name),
+    logo_url: str(row.logo_url),
+  }));
+  for (const row of rows) {
+    if (row.logo_url) continue;
+    const seed = seedReferences.find((entry) => referenceKey(entry.name) === referenceKey(row.name));
+    if (!seed?.logo_url) continue;
+    await supabase.from("client_references").update({ logo_url: seed.logo_url }).eq("id", row.id);
+  }
+  const missing = missingSeedReferences(rows, false);
+  if (!missing.length) return;
+
+  await supabase.from("client_references").insert(
+    missing.map((item) => ({
+      id: item.id,
+      name: item.name,
+      logo_url: item.logo_url,
+      note: item.note,
+      sort_order: item.sort_order,
+      published: item.published,
+    })),
+  );
 }
 
 export async function getReferenceById(id: string) {
@@ -263,7 +338,8 @@ export async function getReferenceById(id: string) {
     .select("*")
     .eq("id", id)
     .maybeSingle();
-  return data ? asReference(data as Record<string, unknown>) : null;
+  if (data) return asReference(data as Record<string, unknown>);
+  return seedReferences.find((item) => item.id === id) ?? null;
 }
 
 export async function listSlides(publishedOnly: boolean) {

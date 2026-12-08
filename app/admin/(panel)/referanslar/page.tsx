@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { AdminFab, StatusPill } from "@/components/admin/ui";
-import { listReferences } from "@/lib/data";
+import { ensureReferenceSeeds, listReferences } from "@/lib/data";
 
 export default async function ReferanslarAdminPage() {
+  await ensureReferenceSeeds();
   const { items, error } = await listReferences(false);
 
   return (

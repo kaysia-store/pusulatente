@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, telHref } from "@/lib/site";
+import { navLinks, reviewUrl, telHref } from "@/lib/site";
 
 export function SiteFooter({
   name,
@@ -89,6 +89,28 @@ export function SiteFooter({
           )}
         </div>
       )}
+      <div className="bg-sand px-5 py-10">
+        <a
+          href={reviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto flex w-fit items-center gap-4"
+        >
+          <img
+            src="/images/yorum-qr.svg"
+            alt=""
+            width={112}
+            height={112}
+            className="h-28 w-28 bg-paper p-2"
+          />
+          <span>
+            <span className="block font-serif text-xl text-ink">Google’da yorum yazın</span>
+            <span className="mt-1 block max-w-xs text-sm leading-6 text-ink-soft">
+              Kodu telefonla okutun. Pusula Tente kaydına gider.
+            </span>
+          </span>
+        </a>
+      </div>
     </footer>
   );
 }

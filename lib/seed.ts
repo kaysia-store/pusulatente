@@ -499,7 +499,7 @@ export const seedReferences: ReferenceItem[] = [
   {
     id: sid(201),
     name: "TUI Magic Life Jacaranda",
-    logo_url: "/images/referanslar/magic-life.svg",
+    logo_url: "/images/referanslar/magic-life.png",
     note: "Side, Manavgat",
     sort_order: 1,
     published: true,
@@ -507,7 +507,7 @@ export const seedReferences: ReferenceItem[] = [
   {
     id: sid(202),
     name: "Oldies Hotel",
-    logo_url: "/images/referanslar/oldies.svg",
+    logo_url: "/images/referanslar/oldies.png",
     note: "Kaleiçi",
     sort_order: 2,
     published: true,
@@ -523,7 +523,7 @@ export const seedReferences: ReferenceItem[] = [
   {
     id: sid(204),
     name: "Lokman Ecza Deposu",
-    logo_url: "/images/referanslar/lokman.svg",
+    logo_url: "/images/referanslar/lokman.png",
     note: "Tam Zamanında. Muratpaşa.",
     sort_order: 4,
     published: true,
@@ -531,9 +531,17 @@ export const seedReferences: ReferenceItem[] = [
   {
     id: sid(205),
     name: "Mevlana Petrol",
-    logo_url: "/images/referanslar/mevlana.svg",
+    logo_url: "/images/referanslar/mevlana.png",
     note: "Antalya",
     sort_order: 5,
+    published: true,
+  },
+  {
+    id: sid(207),
+    name: "Lavanta Ride",
+    logo_url: "/images/referanslar/lavanta.svg",
+    note: "Scooter kiralama. Muratpaşa.",
+    sort_order: 6,
     published: true,
   },
 ];

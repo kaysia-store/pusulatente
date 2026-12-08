@@ -280,8 +280,16 @@ export async function saveReference(_prev: ActionState, formData: FormData): Pro
     redirect("/admin/referanslar");
   }
 
-  const { error } = await supabase.from("client_references").update(payload).eq("id", id);
+  const { data, error } = await supabase
+    .from("client_references")
+    .update(payload)
+    .eq("id", id)
+    .select("id");
   if (error) return { error: error.message };
+  if (!data?.length) {
+    const inserted = await supabase.from("client_references").insert({ id, ...payload });
+    if (inserted.error) return { error: inserted.error.message };
+  }
   refresh();
   return { error: "", ok: "Kaydedildi." };
 }

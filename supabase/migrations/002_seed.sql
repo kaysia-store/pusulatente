@@ -370,7 +370,7 @@ where id = '00000000-0000-4000-8000-000000000206'
    or name in ('Kuzey', 'Limon', 'Ada', 'Martı', 'Sera', 'Poyraz');
 
 insert into public.client_references (id, name, logo_url, note, sort_order, published)
-values ('00000000-0000-4000-8000-000000000201', 'TUI Magic Life Jacaranda', '/images/referanslar/magic-life.svg', 'Side, Manavgat', 1, true)
+values ('00000000-0000-4000-8000-000000000201', 'TUI Magic Life Jacaranda', '/images/referanslar/magic-life.png', 'Side, Manavgat', 1, true)
 on conflict (id) do update set
   name = excluded.name,
   logo_url = excluded.logo_url,
@@ -379,7 +379,7 @@ on conflict (id) do update set
   published = excluded.published;
 
 insert into public.client_references (id, name, logo_url, note, sort_order, published)
-values ('00000000-0000-4000-8000-000000000202', 'Oldies Hotel', '/images/referanslar/oldies.svg', 'Kaleiçi', 2, true)
+values ('00000000-0000-4000-8000-000000000202', 'Oldies Hotel', '/images/referanslar/oldies.png', 'Kaleiçi', 2, true)
 on conflict (id) do update set
   name = excluded.name,
   logo_url = excluded.logo_url,
@@ -397,7 +397,7 @@ on conflict (id) do update set
   published = excluded.published;
 
 insert into public.client_references (id, name, logo_url, note, sort_order, published)
-values ('00000000-0000-4000-8000-000000000204', 'Lokman Ecza Deposu', '/images/referanslar/lokman.svg', 'Tam Zamanında. Muratpaşa.', 4, true)
+values ('00000000-0000-4000-8000-000000000204', 'Lokman Ecza Deposu', '/images/referanslar/lokman.png', 'Tam Zamanında. Muratpaşa.', 4, true)
 on conflict (id) do update set
   name = excluded.name,
   logo_url = excluded.logo_url,
@@ -406,7 +406,7 @@ on conflict (id) do update set
   published = excluded.published;
 
 insert into public.client_references (id, name, logo_url, note, sort_order, published)
-values ('00000000-0000-4000-8000-000000000205', 'Mevlana Petrol', '/images/referanslar/mevlana.svg', 'Antalya', 5, true)
+values ('00000000-0000-4000-8000-000000000205', 'Mevlana Petrol', '/images/referanslar/mevlana.png', 'Antalya', 5, true)
 on conflict (id) do update set
   name = excluded.name,
   logo_url = excluded.logo_url,

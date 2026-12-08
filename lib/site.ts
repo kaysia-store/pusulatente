@@ -23,6 +23,8 @@ export const fallbackSettings: SiteSettings = {
   maps_url: "https://maps.google.com/?cid=2794640564828016704",
 };
 
+export const reviewUrl = "https://g.page/r/CUCQeH3JjsgmECE/review";
+
 export const navLinks = [
   { href: "/hizmetler", label: "Hizmetler" },
   { href: "/isler", label: "İşler" },
