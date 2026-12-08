@@ -46,6 +46,15 @@ export function SiteFooter({
               {link.label}
             </Link>
           ))}
+          <a
+            href={reviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Google’da yorum yazın"
+            className="mt-4 justify-self-center"
+          >
+            <img src="/images/yorum-qr.png" alt="" width={112} height={112} className="h-28 w-28" />
+          </a>
         </nav>
         <div className="grid content-start gap-2 text-sm">
           {phoneLink && <a href={phoneLink}>{phone}</a>}
@@ -89,28 +98,6 @@ export function SiteFooter({
           )}
         </div>
       )}
-      <div className="bg-sand px-5 py-10">
-        <a
-          href={reviewUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-auto flex w-fit items-center gap-4"
-        >
-          <img
-            src="/images/yorum-qr.svg"
-            alt=""
-            width={112}
-            height={112}
-            className="h-28 w-28 bg-paper p-2"
-          />
-          <span>
-            <span className="block font-serif text-xl text-ink">Google’da yorum yazın</span>
-            <span className="mt-1 block max-w-xs text-sm leading-6 text-ink-soft">
-              Kodu telefonla okutun. Pusula Tente kaydına gider.
-            </span>
-          </span>
-        </a>
-      </div>
     </footer>
   );
 }
