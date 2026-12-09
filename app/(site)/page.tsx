@@ -134,12 +134,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-serif text-4xl">Nasıl ilerler</h2>
-          <Link href="/hakkimizda" className="text-sm">
-            Hakkımızda’da ayrıntı
-          </Link>
-        </div>
+        <h2 className="font-serif text-4xl">Nasıl ilerler</h2>
         <ol className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {steps.map((step) => (
             <li key={step.n} className="border border-line bg-paper px-5 py-6">

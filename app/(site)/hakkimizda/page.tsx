@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MediaImage } from "@/components/media-image";
 import { PageHero } from "@/components/page-hero";
 import { RichText } from "@/components/rich-text";
 import { getSettings } from "@/lib/data";
@@ -28,14 +27,7 @@ export default async function HakkimizdaPage() {
     <>
       <PageHero kicker="Hakkımızda" title={settings.company_name} text={settings.tagline} />
       <div className="mx-auto max-w-6xl px-5 py-14">
-        <figure className="relative aspect-[16/9] overflow-hidden border border-line bg-sand">
-          <MediaImage
-            src="/images/hakkimizda-yapim.jpg"
-            alt="Atölyede tente kumaşı, metre ve alüminyum kasanın hazırlanışı"
-            sizes="(min-width: 1152px) 72rem, 100vw"
-          />
-        </figure>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div className="max-w-xl">
             {settings.about ? (
               <RichText text={settings.about} />
@@ -68,11 +60,8 @@ export default async function HakkimizdaPage() {
         </div>
         <ol className="mt-16 grid gap-10 sm:grid-cols-2">
           {steps.map((step) => (
-            <li key={step.n}>
-              <figure className="relative aspect-[4/3] overflow-hidden border border-line bg-sand">
-                <MediaImage src={step.image} alt={step.alt} sizes="(min-width: 640px) 36rem, 100vw" />
-              </figure>
-              <p className="mt-4 text-xs tracking-[0.18em] text-brass">{step.n}</p>
+            <li key={step.n} className="border border-line bg-paper p-5">
+              <p className="text-xs tracking-[0.18em] text-brass">{step.n}</p>
               <h2 className="mt-2 font-serif text-3xl">{step.title}</h2>
               <p className="mt-3 max-w-xl text-sm leading-6 text-ink-soft">{step.detail}</p>
             </li>
