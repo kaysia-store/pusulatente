@@ -5,10 +5,10 @@ export function CompassMark({
   className?: string;
   light?: boolean;
 }) {
-  const ring = light ? "#d7b899" : "#8a5a32";
-  const north = light ? "#f3eee6" : "#142033";
-  const east = light ? "#d7b899" : "#8a5a32";
-  const hub = light ? "#142033" : "#faf7f2";
+  const ring = light ? "#9fd8f2" : "#0e90cc";
+  const north = light ? "#e7f7ff" : "#1aa7e6";
+  const east = light ? "#d5dde3" : "#b7c0c7";
+  const hub = light ? "#071422" : "#e4e7e9";
 
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
