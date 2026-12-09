@@ -1,6 +1,6 @@
 import Script from "next/script";
 
-const GTM_ID = "GTM-KM7N37MZ";
+const GTM_ID = "GTM-TMR58DRM";
 
 export function SiteAnalytics() {
   return (
