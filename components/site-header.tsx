@@ -77,10 +77,11 @@ export function SiteHeader({
         )}
       </div>
       <Link
-        href="/"
+        href="/admin"
         tabIndex={compact ? -1 : 0}
         aria-hidden={compact}
-        className={`pointer-events-auto w-fit overflow-hidden rounded-full border border-line/80 bg-paper/80 px-4 font-serif text-lg leading-none shadow-[0_10px_30px_rgba(20,32,51,0.08)] backdrop-blur-md transition-all duration-300 motion-reduce:transition-none md:text-[1.35rem] ${compact ? "max-h-0 border-transparent py-0 opacity-0" : "max-h-14 py-1.5 opacity-100"}`}
+        aria-label={name}
+        className={`pointer-events-auto w-fit overflow-hidden rounded-full border border-line/80 bg-paper/80 px-4 font-serif text-lg leading-none shadow-[0_10px_30px_rgba(20,32,51,0.08)] backdrop-blur-md transition-all duration-300 motion-reduce:transition-none md:text-[1.35rem] ${compact ? "pointer-events-none max-h-0 border-transparent py-0 opacity-0" : "max-h-14 py-1.5 opacity-100"}`}
       >
         {name}
       </Link>

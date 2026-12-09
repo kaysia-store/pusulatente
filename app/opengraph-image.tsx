@@ -22,7 +22,7 @@ export default async function Image() {
           padding: "72px",
         }}
       >
-        <div style={{ fontSize: 24, letterSpacing: 6, color: "#d7b899" }}>
+        <div style={{ fontSize: 24, letterSpacing: 6, color: "#c5e6f6" }}>
           {settings.company_name.toLocaleUpperCase("tr-TR")}
         </div>
         <div style={{ fontSize: 68, marginTop: 18, lineHeight: 1.05, maxWidth: 920 }}>

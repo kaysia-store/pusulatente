@@ -109,6 +109,12 @@ async function db() {
   return createClient();
 }
 
+function withServiceCover(item: Service): Service {
+  if (item.cover_url) return item;
+  const seeded = seedServices.find((service) => service.slug === item.slug);
+  return seeded?.cover_url ? { ...item, cover_url: seeded.cover_url } : item;
+}
+
 function publicServices() {
   return seedServices
     .filter((item) => item.published)
@@ -155,7 +161,7 @@ export async function listServices(publishedOnly: boolean) {
   let query = supabase.from("services").select("*").order("sort_order").order("title");
   if (publishedOnly) query = query.eq("published", true);
   const { data, error } = await query;
-  const items = ((data ?? []) as Record<string, unknown>[]).map(asService);
+  const items = ((data ?? []) as Record<string, unknown>[]).map(asService).map(withServiceCover);
   if (publishedOnly && (error || items.length === 0)) {
     return { items: publicServices(), error: null };
   }

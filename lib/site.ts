@@ -40,21 +40,37 @@ export const steps = [
     n: "01",
     title: "Keşif",
     text: "Yeri görüp neye ihtiyaç olduğunu konuşuruz.",
+    detail:
+      "Yere gelir, güneşin gün içindeki yönünü ve oturmanın nerede kaldığını konuşuruz. Hangi sistemin uyacağı burada belli olur.",
+    image: "/images/adimlar/kesif.jpg",
+    alt: "Teras duvarının önünde keşif konuşması",
   },
   {
     n: "02",
     title: "Ölçü",
     text: "Sistemi mekâna göre seçer, ölçüyü yerinde alırız.",
+    detail:
+      "Genişlik, çıkıntı ve montaj yüksekliği yerinde alınır. Duvarın yükü taşıyıp taşımadığı da bu bakışta netleşir.",
+    image: "/images/adimlar/olcu.jpg",
+    alt: "Teras duvarında metre ile ölçü alınması",
   },
   {
     n: "03",
     title: "İmalat",
     text: "Tente, seçilen ölçü ve kumaşa göre hazırlanır.",
+    detail:
+      "Kumaş ve alüminyum kasa, alınan ölçüye göre Muratpaşa’daki atölyede hazırlanır. Renk, cepheyle birlikte seçilir.",
+    image: "/images/adimlar/imalat.jpg",
+    alt: "Atölyede tente kumaşı ve alüminyum kasanın hazırlanışı",
   },
   {
     n: "04",
     title: "Montaj",
     text: "Kararlaştırılan günde kurar, kullanımı yerinde gösteririz.",
+    detail:
+      "Kararlaştırılan günde kurar, açılıp toplanmasını yerinde gösteririz. Kullanım bu ziyarette kalır.",
+    image: "/images/adimlar/montaj.jpg",
+    alt: "Teras duvarına tente montajı",
   },
 ];
 

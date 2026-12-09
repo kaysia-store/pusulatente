@@ -95,7 +95,7 @@ export function ContactButton({
           aria-hidden={open ? undefined : true}
           tabIndex={open ? 0 : -1}
           onClick={() => setOpen(false)}
-          className={`absolute left-0 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#8a5a32] text-white shadow-lg transition-all duration-300 ease-out motion-reduce:transition-none ${open ? `${callOffset} opacity-100` : "pointer-events-none bottom-0 opacity-0"}`}
+          className={`absolute left-0 inline-flex h-14 w-14 items-center justify-center rounded-full bg-brass text-white shadow-lg transition-all duration-300 ease-out motion-reduce:transition-none ${open ? `${callOffset} opacity-100` : "pointer-events-none bottom-0 opacity-0"}`}
         >
           <PhoneIcon />
         </a>
