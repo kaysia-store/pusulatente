@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReferenceItem } from "@/lib/types";
 
 export function LogoMarquee({ items }: { items: ReferenceItem[] }) {
@@ -9,7 +10,9 @@ export function LogoMarquee({ items }: { items: ReferenceItem[] }) {
 
   return (
     <section className="overflow-hidden border-b border-line bg-paper py-12" aria-label="Referanslar">
-      <p className="text-center text-xs tracking-[0.22em] text-brass uppercase">Referanslar</p>
+      <p className="text-center text-xs tracking-[0.22em] text-brass uppercase">
+        <Link href="/referanslar">Referanslar</Link>
+      </p>
       <div className="logo-marquee mt-8">
         <ul className="logo-track">
           {[0, 1].map((copy) =>

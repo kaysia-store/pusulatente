@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  const paths = ["", "/hakkimizda", "/hizmetler", "/isler", "/galeri", "/iletisim"];
+  const paths = ["", "/hakkimizda", "/hizmetler", "/referanslar", "/isler", "/galeri", "/iletisim"];
   const [{ items: services }, { items: projects }] = await Promise.all([
     listServices(true),
     listProjects(true),
